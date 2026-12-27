@@ -10,7 +10,7 @@ final class SpectraUITests: XCTestCase {
     private func t(_ en: String, _ fr: String) -> String { french ? fr : en }
 
     override func setUpWithError() throws {
-        continueAfterFailure = false
+        continueAfterFailure = true
         try server.start()
         app = XCUIApplication()
     }
@@ -91,7 +91,7 @@ final class SpectraUITests: XCTestCase {
         shot("05-mini-player")
 
         // Full player: it really advances.
-        app.buttons["miniPlayer"].tap()
+        tapWhenStill(app.buttons["miniPlayer"])
         wait(app.staticTexts["playerTitle"])
         XCTAssertEqual(app.staticTexts["playerTitle"].label, "First Light")
         XCTAssertTrue(advances(past: 1), "playback does not advance")
@@ -138,12 +138,13 @@ final class SpectraUITests: XCTestCase {
         shot("08-downloads")
         app.buttons["removeAll"].tap()
         shot("09-remove-confirmation")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
+        // Beside the confirmation bubble, which sits at the top right.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7)).tap()
 
         tab("Library", "Bibliothèque")
         back(); back()
         button(t("Artists", "Artistes")).tap()
-        wait(button("Lumen Quartet"))
+        wait(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Lumen Quartet'")).firstMatch)
         shot("10-artists")
         app.staticTexts["The Paper Harbours"].firstMatch.tap()
         wait(app.buttons["playAll"])
@@ -196,6 +197,26 @@ final class SpectraUITests: XCTestCase {
         shot("21-search")
     }
 
+    /// Touches the screen where the element is drawn, as a finger would. While a song plays,
+    /// the simulator reports an infinite frame for the mini player now and then, and
+    /// `element.tap()` fails on it. The test still fails if the touch opens nothing.
+    private func tapWhenStill(_ element: XCUIElement) {
+        wait(element)
+        var last = CGRect.null
+        for _ in 0..<40 {
+            let frame = element.frame
+            if frame.midX.isFinite, frame.midY.isFinite, frame.width > 0 {
+                if frame == last { break }
+                last = frame
+            }
+            usleep(250_000)
+        }
+        XCTAssertFalse(last.isNull, "the element never settled on screen")
+        guard !last.isNull else { return }
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: last.midX, dy: last.midY)).tap()
+    }
+
     /// Downloaded songs play with the server gone.
     func testOfflinePlayback() {
         launch()
@@ -210,7 +231,7 @@ final class SpectraUITests: XCTestCase {
         launch(reset: false)
         tab("Downloads", "Téléchargements")
         wait(app.staticTexts["Le quai"]).tap()
-        wait(app.buttons["miniPlayer"]).tap()
+        tapWhenStill(app.buttons["miniPlayer"])
         XCTAssertTrue(advances(past: 1), "offline playback does not advance")
         shot("22-offline-player")
         app.buttons["closePlayer"].tap()
