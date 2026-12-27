@@ -94,3 +94,6 @@ schemes:
         Spectra: all
     test:
       targets: [SpectraTests, SpectraUITests]
+      # Screenshots are attached by the tests themselves: no screen recording.
+      preferredScreenCaptureFormat: screenshots
+      captureScreenshotsAutomatically: false

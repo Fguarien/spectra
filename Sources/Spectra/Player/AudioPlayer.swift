@@ -85,16 +85,7 @@ final class AudioPlayer: ObservableObject {
         timeObserver = player.addPeriodicTimeObserver(
             forInterval: CMTime(seconds: 1, preferredTimescale: 1), queue: .main
         ) { [weak self] t in
-            guard let self else { return }
-            self.currentTime = t.seconds
-            // Prefer the source's own length: AVPlayer reports about twice the
-            // real duration on googlevideo DASH streams (5:54 for a 2:57 file).
-            if let ms = self.current?.durationMs, ms > 0 {
-                self.duration = Double(ms) / 1000
-            } else if let item = self.player.currentItem, item.duration.isNumeric {
-                self.duration = item.duration.seconds
-            }
-            self.updateNowPlayingElapsed()
+            MainActor.assumeIsolated { self?.tick(t) }   // delivered on .main
         }
         endObserver = NotificationCenter.default
             .publisher(for: .AVPlayerItemDidPlayToEndTime)
@@ -113,6 +104,18 @@ final class AudioPlayer: ObservableObject {
         #if os(iOS)
         observeAudioSession()
         #endif
+    }
+
+    private func tick(_ time: CMTime) {
+        currentTime = time.seconds
+        // Prefer the source's own length: AVPlayer reports about twice the
+        // real duration on googlevideo DASH streams (5:54 for a 2:57 file).
+        if let ms = current?.durationMs, ms > 0 {
+            duration = Double(ms) / 1000
+        } else if let item = player.currentItem, item.duration.isNumeric {
+            duration = item.duration.seconds
+        }
+        updateNowPlayingElapsed()
     }
 
     private func itemStatusChanged(_ status: AVPlayerItem.Status) {

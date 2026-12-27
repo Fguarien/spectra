@@ -26,40 +26,55 @@ final class PlexClient {
         PlexIdentity.headers(token: accountToken).forEach { req.setValue($0.value, forHTTPHeaderField: $0.key) }
         let (data, _) = try await session.data(for: req)
         let resources = try JSONDecoder().decode([PlexResource].self, from: data)
-        guard let server = resources.first(where: { $0.isServer && $0.owned })
-                ?? resources.first(where: { $0.isServer }) else {
-            throw PlexError.noServer
-        }
-        serverName = server.name
-        serverToken = server.accessToken ?? accountToken
-        machineIdentifier = server.clientIdentifier
-        // Prefer a direct local connection, then direct remote, then relay.
-        let ordered = server.connections.sorted { a, b in
-            func rank(_ c: PlexConnection) -> Int { c.relay ? 2 : (c.local ? 0 : 1) }
-            return rank(a) < rank(b)
-        }
         #if os(iOS)
         // A phone leaves home: the local address answers only on the home
-        // network, so take the best one that actually responds.
-        guard let url = await reachable(ordered) else { throw PlexError.noServer }
-        baseURL = url
+        // network. Own servers first, then shared ones; for each, the best
+        // address that actually accepts the token.
+        for server in Self.servers(resources) {
+            let token = server.accessToken ?? accountToken
+            guard let url = await reachable(Self.ordered(server.connections), token: token) else { continue }
+            use(server, token: token, url: url)
+            return
+        }
+        throw PlexError.noServer
         #else
-        guard let chosen = ordered.first, let url = URL(string: chosen.uri) else { throw PlexError.noServer }
-        baseURL = url
+        guard let server = Self.servers(resources).first,
+              let chosen = Self.ordered(server.connections).first,
+              let url = URL(string: chosen.uri) else { throw PlexError.noServer }
+        use(server, token: server.accessToken ?? accountToken, url: url)
         #endif
+    }
+
+    private func use(_ server: PlexResource, token: String, url: URL) {
+        serverName = server.name
+        serverToken = token
+        machineIdentifier = server.clientIdentifier
+        baseURL = url
+    }
+
+    static func servers(_ resources: [PlexResource]) -> [PlexResource] {
+        let all = resources.filter(\.isServer)
+        return all.filter(\.owned) + all.filter { !$0.owned }
+    }
+
+    /// Direct local connection first, then direct remote, then relay.
+    static func ordered(_ connections: [PlexConnection]) -> [PlexConnection] {
+        func rank(_ c: PlexConnection) -> Int { c.relay ? 2 : (c.local ? 0 : 1) }
+        return connections.sorted { rank($0) < rank($1) }
     }
 
     #if os(iOS)
     /// Probes every connection at once and returns the first one, in order of
     /// preference, that answers.
-    private func reachable(_ ordered: [PlexConnection]) async -> URL? {
+    private func reachable(_ ordered: [PlexConnection], token: String) async -> URL? {
         let urls = ordered.compactMap { URL(string: $0.uri) }
         let session = session
         return await withTaskGroup(of: (Int, Bool).self) { group in
             for (i, url) in urls.enumerated() {
                 group.addTask {
-                    var req = URLRequest(url: url.appendingPathComponent("identity"))
+                    var req = URLRequest(url: url.appendingPathComponent("library/sections"))
                     req.timeoutInterval = 6
+                    PlexIdentity.headers(token: token).forEach { req.setValue($0.value, forHTTPHeaderField: $0.key) }
                     let answer = try? await session.data(for: req)
                     return (i, (answer?.1 as? HTTPURLResponse)?.statusCode == 200)
                 }

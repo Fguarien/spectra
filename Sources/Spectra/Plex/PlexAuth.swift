@@ -31,7 +31,10 @@ final class PlexAuth {
         // Tests approve on the local stand-in, never on the real plex.tv.
         if PlexIdentity.plexTV != "https://plex.tv" { c = URLComponents(string: PlexIdentity.plexTV + "/auth")! }
         #endif
-        c.fragment = "?clientID=\(PlexIdentity.clientIdentifier)" +
+        // Already percent-encoded: `fragment` would encode the brackets twice.
+        // No forwardUrl on purpose: with an app scheme, app.plex.tv sends the
+        // user to watch.plex.tv and the sign-in page never shows.
+        c.percentEncodedFragment = "?clientID=\(PlexIdentity.clientIdentifier)" +
             "&code=\(code)" +
             "&context%5Bdevice%5D%5Bproduct%5D=\(PlexIdentity.product)"
         return c.url!
@@ -44,8 +47,9 @@ final class PlexAuth {
             try await Task.sleep(nanoseconds: 2_000_000_000)
             var req = URLRequest(url: URL(string: PlexIdentity.plexTV + "/api/v2/pins/\(pin.id)?code=\(pin.code)")!)
             PlexIdentity.headers().forEach { req.setValue($0.value, forHTTPHeaderField: $0.key) }
-            let (data, _) = try await session.data(for: req)
-            if let polled = try? JSONDecoder().decode(PlexPIN.self, from: data),
+            // A dropped request while the page is open is not a failed sign-in.
+            if let (data, _) = try? await session.data(for: req),
+               let polled = try? JSONDecoder().decode(PlexPIN.self, from: data),
                let token = polled.authToken, !token.isEmpty {
                 return token
             }
