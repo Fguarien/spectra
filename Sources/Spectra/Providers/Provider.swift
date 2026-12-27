@@ -135,8 +135,13 @@ enum ProviderFactory {
     static func make(for account: Account, token: String) -> any MusicProvider {
         switch account.kind {
         case .plex: return PlexProvider(token: token)
+        #if os(macOS)
         case .local: return LocalFilesProvider(rootPath: token)   // token = folder path
         case .youtubeMusic: return YouTubeMusicProvider(authPath: token.isEmpty ? nil : token)
+        #else
+        // Folders and yt-dlp don't exist on iOS.
+        case .local, .youtubeMusic: return UnimplementedProvider(kind: account.kind)
+        #endif
         }
     }
 }

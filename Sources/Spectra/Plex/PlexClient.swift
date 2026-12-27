@@ -4,7 +4,12 @@ import Foundation
 /// (library browsing, search, playlists, ratings, stream + transcode URLs).
 /// Server + per-server access token are resolved once at sign-in and held here.
 final class PlexClient {
+    #if os(iOS)
+    // Request URLs carry the token: keep nothing of them on disk.
+    private let session = URLSession(configuration: .ephemeral)
+    #else
     private let session = URLSession(configuration: .default)
+    #endif
     private let accountToken: String
 
     private(set) var baseURL: URL?
@@ -17,7 +22,7 @@ final class PlexClient {
     // MARK: resource discovery
 
     func discoverServer() async throws {
-        var req = URLRequest(url: URL(string: "https://plex.tv/api/v2/resources?includeHttps=1&includeRelay=1")!)
+        var req = URLRequest(url: URL(string: PlexIdentity.plexTV + "/api/v2/resources?includeHttps=1&includeRelay=1")!)
         PlexIdentity.headers(token: accountToken).forEach { req.setValue($0.value, forHTTPHeaderField: $0.key) }
         let (data, _) = try await session.data(for: req)
         let resources = try JSONDecoder().decode([PlexResource].self, from: data)
@@ -33,9 +38,44 @@ final class PlexClient {
             func rank(_ c: PlexConnection) -> Int { c.relay ? 2 : (c.local ? 0 : 1) }
             return rank(a) < rank(b)
         }
+        #if os(iOS)
+        // A phone leaves home: the local address answers only on the home
+        // network, so take the best one that actually responds.
+        guard let url = await reachable(ordered) else { throw PlexError.noServer }
+        baseURL = url
+        #else
         guard let chosen = ordered.first, let url = URL(string: chosen.uri) else { throw PlexError.noServer }
         baseURL = url
+        #endif
     }
+
+    #if os(iOS)
+    /// Probes every connection at once and returns the first one, in order of
+    /// preference, that answers.
+    private func reachable(_ ordered: [PlexConnection]) async -> URL? {
+        let urls = ordered.compactMap { URL(string: $0.uri) }
+        let session = session
+        return await withTaskGroup(of: (Int, Bool).self) { group in
+            for (i, url) in urls.enumerated() {
+                group.addTask {
+                    var req = URLRequest(url: url.appendingPathComponent("identity"))
+                    req.timeoutInterval = 6
+                    let answer = try? await session.data(for: req)
+                    return (i, (answer?.1 as? HTTPURLResponse)?.statusCode == 200)
+                }
+            }
+            var results: [Int: Bool] = [:]
+            for await (i, ok) in group {
+                results[i] = ok
+                // Decided as soon as every better-ranked address has failed.
+                var next = 0
+                while results[next] == false { next += 1 }
+                if results[next] == true { group.cancelAll(); return urls[next] }
+            }
+            return nil
+        }
+    }
+    #endif
 
     // MARK: request helpers
 

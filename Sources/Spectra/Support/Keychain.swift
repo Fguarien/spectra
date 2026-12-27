@@ -16,7 +16,13 @@ enum Keychain {
         SecItemDelete(query as CFDictionary)
         var add = query
         add[kSecValueData as String] = data
+        #if os(iOS)
+        // Never leaves the device (no iCloud Keychain, no restore elsewhere);
+        // readable while locked so playback can go on.
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        #else
         add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        #endif
         SecItemAdd(add as CFDictionary, nil)
     }
 

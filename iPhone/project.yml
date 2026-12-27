@@ -1,0 +1,96 @@
+name: SpectraiOS
+options:
+  bundleIdPrefix: eu.savethemall
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  GRDB:
+    url: https://github.com/groue/GRDB.swift
+    exactVersion: 7.11.0
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "2.2.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: B9JCSZ353P
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+targets:
+  Spectra:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+        excludes: [Info.plist]
+      # Code shared with the Mac app. Local folders, YouTube Music, the Prism
+      # import and the Mac windows stay out of the iPhone build.
+      - path: ../Sources/Spectra
+        name: Shared
+        excludes:
+          - UI
+          - SpectraApp.swift
+          - Providers/LocalFilesProvider.swift
+          - Providers/YouTubeMusicProvider.swift
+          - Data/Importer.swift
+          - Data/ArtworkCache.swift
+          - Player/DownloadManager.swift
+          - Player/Notifications.swift
+    dependencies:
+      - package: GRDB
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Spectra
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSFaceIDUsageDescription: Unlock Spectra and its Plex account.
+        NSLocalNetworkUsageDescription: Spectra connects to your Plex server on your local network.
+        # Local addresses only (no global exception): a server reached by IP at home.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.savethemall.spectra.ios
+        PRODUCT_NAME: Spectra
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  SpectraTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ../Tests/SpectraTests
+      - path: Tests
+    dependencies:
+      - target: Spectra
+      - package: GRDB
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.savethemall.spectra.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
+  SpectraUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Spectra
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.savethemall.spectra.ios.uitests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Spectra:
+    build:
+      targets:
+        Spectra: all
+    test:
+      targets: [SpectraTests, SpectraUITests]

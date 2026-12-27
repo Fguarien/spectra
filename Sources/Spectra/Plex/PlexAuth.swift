@@ -16,7 +16,7 @@ final class PlexAuth {
     private let session = URLSession(configuration: .ephemeral)
 
     func requestPIN() async throws -> PlexPIN {
-        var req = URLRequest(url: URL(string: "https://plex.tv/api/v2/pins?strong=true")!)
+        var req = URLRequest(url: URL(string: PlexIdentity.plexTV + "/api/v2/pins?strong=true")!)
         req.httpMethod = "POST"
         PlexIdentity.headers().forEach { req.setValue($0.value, forHTTPHeaderField: $0.key) }
         let (data, resp) = try await session.data(for: req)
@@ -27,6 +27,10 @@ final class PlexAuth {
     /// The URL to open so the user can approve the link in their browser.
     func authURL(code: String) -> URL {
         var c = URLComponents(string: "https://app.plex.tv/auth")!
+        #if DEBUG
+        // Tests approve on the local stand-in, never on the real plex.tv.
+        if PlexIdentity.plexTV != "https://plex.tv" { c = URLComponents(string: PlexIdentity.plexTV + "/auth")! }
+        #endif
         c.fragment = "?clientID=\(PlexIdentity.clientIdentifier)" +
             "&code=\(code)" +
             "&context%5Bdevice%5D%5Bproduct%5D=\(PlexIdentity.product)"
@@ -38,7 +42,7 @@ final class PlexAuth {
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             try await Task.sleep(nanoseconds: 2_000_000_000)
-            var req = URLRequest(url: URL(string: "https://plex.tv/api/v2/pins/\(pin.id)?code=\(pin.code)")!)
+            var req = URLRequest(url: URL(string: PlexIdentity.plexTV + "/api/v2/pins/\(pin.id)?code=\(pin.code)")!)
             PlexIdentity.headers().forEach { req.setValue($0.value, forHTTPHeaderField: $0.key) }
             let (data, _) = try await session.data(for: req)
             if let polled = try? JSONDecoder().decode(PlexPIN.self, from: data),

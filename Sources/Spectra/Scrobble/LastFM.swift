@@ -1,5 +1,9 @@
 import Foundation
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import CryptoKit
 
 /// Last.fm scrobbler (phase 2 D). Desktop auth flow: auth.getToken → the user
@@ -76,7 +80,7 @@ final class LastFM: ObservableObject {
         defer { try? FileManager.default.removeItem(at: file) }
         guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: String],
               let key = obj["api_key"], let secret = obj["shared_secret"], !key.isEmpty, !secret.isEmpty
-        else { status = "Last.fm provisioning file was invalid and has been removed."; return }
+        else { status = String(localized: "Last.fm provisioning file was invalid and has been removed."); return }
         Keychain.set(key, account: Keys.apiKey)
         Keychain.set(secret, account: Keys.secret)
     }
@@ -84,8 +88,8 @@ final class LastFM: ObservableObject {
     // MARK: auth
 
     func connect() {
-        guard hasAPIKey else { status = "No Last.fm API key installed."; return }
-        status = "Waiting for approval in the browser…"
+        guard hasAPIKey else { status = String(localized: "No Last.fm API key installed."); return }
+        status = String(localized: "Waiting for approval in the browser…")
         Task {
             do {
                 let tokenJSON = try await call("auth.getToken", [:], post: false)
@@ -93,7 +97,11 @@ final class LastFM: ObservableObject {
                       let apiKey = Keychain.get(account: Keys.apiKey) else { throw LastFMError.api("no token") }
                 var c = URLComponents(string: "https://www.last.fm/api/auth/")!
                 c.queryItems = [.init(name: "api_key", value: apiKey), .init(name: "token", value: token)]
+                #if os(macOS)
                 NSWorkspace.shared.open(c.url!)
+                #else
+                await UIApplication.shared.open(c.url!)
+                #endif
                 let deadline = Date().addingTimeInterval(300)
                 while Date() < deadline {
                     try await Task.sleep(for: .seconds(3))
@@ -109,11 +117,30 @@ final class LastFM: ObservableObject {
                     await flush()
                     return
                 }
-                status = "Last.fm approval timed out."
+                status = String(localized: "Last.fm approval timed out.")
             } catch {
                 status = "Last.fm: \(error.localizedDescription)"
             }
         }
+    }
+
+    /// Where there is no Application Support folder to drop a file into (iOS),
+    /// the key pair is typed in Settings.
+    func setAPIKey(_ key: String, secret: String) {
+        let key = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        let secret = secret.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !key.isEmpty, !secret.isEmpty else { return }
+        Keychain.set(key, account: Keys.apiKey)
+        Keychain.set(secret, account: Keys.secret)
+        hasAPIKey = true
+        status = nil
+    }
+
+    func removeAPIKey() {
+        disconnect()
+        Keychain.delete(account: Keys.apiKey)
+        Keychain.delete(account: Keys.secret)
+        hasAPIKey = false
     }
 
     func disconnect() {
@@ -179,9 +206,9 @@ final class LastFM: ObservableObject {
                 _ = try await call("track.scrobble", p, post: true, signedSession: true)
                 queue = Array(queue.dropFirst(batch.count))
             } catch LastFMError.code(let c, let msg) where c == 9 {
-                disconnect(); status = "Last.fm session expired — reconnect. (\(msg))"; return
+                disconnect(); status = String(localized: "Last.fm session expired — reconnect. (\(msg))"); return
             } catch {
-                status = "Last.fm offline — \(queue.count) scrobble(s) queued."; return
+                status = String(localized: "Last.fm offline — \(queue.count) scrobble(s) queued."); return
             }
         }
         status = nil

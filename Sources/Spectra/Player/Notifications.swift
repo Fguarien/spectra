@@ -1,3 +1,4 @@
+#if os(macOS)
 import Foundation
 import UserNotifications
 import AppKit
@@ -47,3 +48,4 @@ final class TrackNotifier {
         return (try? data.write(to: dst)) == nil ? nil : dst
     }
 }
+#endif

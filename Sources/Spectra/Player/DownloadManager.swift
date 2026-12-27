@@ -1,3 +1,4 @@
+#if os(macOS)
 import Foundation
 import AppKit
 import Combine
@@ -85,6 +86,13 @@ final class DownloadManager: ObservableObject {
         timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.replayParked() }
         }
+    }
+
+    /// The `cover.jpg` next to a downloaded file, if `url` is one.
+    nonisolated static func cover(beside url: URL) -> URL? {
+        guard url.isFileURL else { return nil }
+        let cover = url.deletingLastPathComponent().appendingPathComponent("cover.jpg")
+        return FileManager.default.fileExists(atPath: cover.path) ? cover : nil
     }
 
     func isDownloaded(_ ratingKey: String) -> Bool { downloaded.contains(ratingKey) }
@@ -231,3 +239,4 @@ final class DownloadManager: ObservableObject {
         }
     }
 }
+#endif

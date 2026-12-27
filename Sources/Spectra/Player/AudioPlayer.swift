@@ -2,6 +2,9 @@ import Foundation
 import AVFoundation
 import MediaPlayer
 import Combine
+#if os(iOS)
+import UIKit
+#endif
 
 /// A playable track as the player needs it (decoupled from Plex/DB models).
 /// `url` is already resolved by AppModel to the best source: a local download,
@@ -38,7 +41,13 @@ final class AudioPlayer: ObservableObject {
     @Published private(set) var currentTime: Double = 0
     @Published private(set) var duration: Double = 0
     @Published var shuffle = false { didSet { if oldValue != shuffle { reshuffle() } } }
-    @Published var repeatMode: RepeatMode = .off
+    @Published var repeatMode: RepeatMode = .off {
+        // Repeat-one must keep the finished item: with `.advance` the seek back
+        // to zero would hit the NEXT song.
+        didSet { player.actionAtItemEnd = repeatMode == .one ? .none : .advance }
+    }
+    /// Set when a song could not be played (unreachable server, bad file).
+    @Published var lastError: String?
     /// 0…1, remembered across launches (toolbar slider).
     @Published var volume: Float = UserDefaults.standard.object(forKey: "player.volume") as? Float ?? 1 {
         didSet { player.volume = volume; UserDefaults.standard.set(volume, forKey: "player.volume") }
@@ -55,6 +64,13 @@ final class AudioPlayer: ObservableObject {
     private var itemTracks: [ObjectIdentifier: Int] = [:]  // AVPlayerItem → queue index
     private var timeObserver: Any?
     private var endObserver: AnyCancellable?
+    private var statusObserver: AnyCancellable?
+    private var failures = 0
+    #if os(iOS)
+    private var sessionObservers: Set<AnyCancellable> = []
+    private var resumeAfterInterruption = false
+    private var artwork: (id: String, image: MPMediaItemArtwork)?
+    #endif
 
     /// Called with (ratingKey, state, timeMs, durationMs) for Plex scrobbling.
     var onTimeline: ((String, String, Int, Int) -> Void)?
@@ -85,6 +101,28 @@ final class AudioPlayer: ObservableObject {
             .sink { [weak self] note in
                 Task { @MainActor in self?.itemDidEnd(note.object as? AVPlayerItem) }
             }
+        statusObserver = player.publisher(for: \.currentItem)
+            .map { item -> AnyPublisher<AVPlayerItem.Status, Never> in
+                item?.publisher(for: \.status).eraseToAnyPublisher() ?? Empty().eraseToAnyPublisher()
+            }
+            .switchToLatest()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] status in
+                Task { @MainActor in self?.itemStatusChanged(status) }
+            }
+        #if os(iOS)
+        observeAudioSession()
+        #endif
+    }
+
+    private func itemStatusChanged(_ status: AVPlayerItem.Status) {
+        if status == .readyToPlay { failures = 0; lastError = nil; return }
+        guard status == .failed, let t = current else { return }
+        lastError = String(localized: "Could not play “\(t.title)”.")
+        failures += 1
+        // Skip a broken song, but never spin through a whole unreachable queue.
+        if failures < 3, orderPos + 1 < order.count { orderPos += 1; rebuildAndPlay() }
+        else { pause() }
     }
 
     // MARK: play a set
@@ -115,6 +153,9 @@ final class AudioPlayer: ObservableObject {
 
     func resume() {
         guard current != nil else { return }
+        // After the last song (or a failure) the player holds nothing to resume.
+        if player.currentItem == nil || player.currentItem?.status == .failed { failures = 0; rebuildAndPlay(); return }
+        activateSession()
         player.play(); isPlaying = true
         emitTimeline(state: "playing"); updateNowPlayingElapsed()
     }
@@ -185,6 +226,64 @@ final class AudioPlayer: ObservableObject {
         queue[i].userRating = stars
     }
 
+    // MARK: editing what comes next (play order, shuffled or not)
+
+    /// Queue positions still to be played, in the order they will play.
+    var upcoming: [Int] {
+        guard currentIndex != nil, orderPos + 1 < order.count else { return [] }
+        return Array(order[(orderPos + 1)...])
+    }
+
+    func moveUpcoming(fromOffsets source: IndexSet, toOffset destination: Int) {
+        var tail = upcoming
+        let src = source.sorted().filter { tail.indices.contains($0) }
+        guard !src.isEmpty else { return }
+        let moving = src.map { tail[$0] }
+        for i in src.reversed() { tail.remove(at: i) }
+        let at = min(max(destination - src.filter { $0 < destination }.count, 0), tail.count)
+        tail.insert(contentsOf: moving, at: at)
+        order.replaceSubrange((orderPos + 1)..<order.count, with: tail)
+        objectWillChange.send()
+        reloadTailItems()
+    }
+
+    func removeUpcoming(atOffsets offsets: IndexSet) {
+        let tail = upcoming
+        let doomed = offsets.filter { tail.indices.contains($0) }.map { tail[$0] }.sorted(by: >)
+        guard !doomed.isEmpty else { return }
+        for index in doomed {
+            queue.remove(at: index)
+            order.removeAll { $0 == index }
+            order = order.map { $0 > index ? $0 - 1 : $0 }
+            if let c = currentIndex, c > index { currentIndex = c - 1 }
+        }
+        // Positions shifted: the preloaded items must be rebuilt.
+        reloadTailItems()
+    }
+
+    /// Swap the URL of every queued song (the server moved: Wi-Fi ↔ cellular),
+    /// keeping the current song and its position.
+    func rebase(_ url: (PlayableTrack) -> URL?) {
+        guard currentIndex != nil else { return }
+        var changed = false
+        queue = queue.map { t in
+            guard let new = url(t), new != t.url else { return t }
+            changed = true
+            var copy = PlayableTrack(id: t.id, title: t.title, artist: t.artist, album: t.album,
+                                     url: new, durationMs: t.durationMs, artworkURL: t.artworkURL)
+            copy.userRating = t.userRating; copy.sourceAccountID = t.sourceAccountID
+            copy.sourceKind = t.sourceKind; copy.largeArtworkURL = t.largeArtworkURL; copy.meta = t.meta
+            return copy
+        }
+        guard changed else { return }
+        let wasPlaying = isPlaying, position = currentTime
+        rebuildAndPlay()
+        if position > 1 { seek(to: position) }
+        if !wasPlaying { pause() }
+    }
+
+    func clearQueue() { stopAll(); queue = [] }
+
     // MARK: internals
 
     private func shuffledOrder(startAt index: Int) -> [Int] {
@@ -209,6 +308,11 @@ final class AudioPlayer: ObservableObject {
             order = Array(queue.indices)
             orderPos = key.flatMap { k in queue.firstIndex { $0.id == k } } ?? min(orderPos, order.count - 1)
         }
+        // The current song moved inside `queue`: follow it.
+        if let k = key, let i = queue.firstIndex(where: { $0.id == k }) {
+            currentIndex = i
+            if shuffle { order = shuffledOrder(startAt: i); orderPos = 0 }
+        }
     }
 
     /// Replace the AVQueuePlayer contents with items for order[orderPos...] and
@@ -225,6 +329,9 @@ final class AudioPlayer: ObservableObject {
             player.insert(item, after: nil)
         }
         currentIndex = order[orderPos]
+        currentTime = 0
+        duration = Double(current?.durationMs ?? 0) / 1000
+        activateSession()
         player.play()
         isPlaying = true
         emitTimeline(state: "playing")
@@ -247,6 +354,7 @@ final class AudioPlayer: ObservableObject {
     }
 
     private func itemDidEnd(_ item: AVPlayerItem?) {
+        guard let item, itemTracks[ObjectIdentifier(item)] != nil else { return }
         if repeatMode == .one { player.seek(to: .zero); player.play(); return }
         // AVQueuePlayer auto-advances; sync our pointer + metadata.
         if orderPos + 1 < order.count {
@@ -269,7 +377,72 @@ final class AudioPlayer: ObservableObject {
         currentIndex = nil; order = []; orderPos = 0
         isPlaying = false; currentTime = 0; duration = 0
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+        #if os(iOS)
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        #endif
     }
+
+    // MARK: audio session
+
+    private func activateSession() {
+        #if os(iOS)
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .default, policy: .longFormAudio)
+        try? session.setActive(true)
+        #endif
+    }
+
+    #if os(iOS)
+    private func observeAudioSession() {
+        NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] note in
+                let info = note.userInfo
+                let type = (info?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init)
+                let options = (info?[AVAudioSessionInterruptionOptionKey] as? UInt).map(AVAudioSession.InterruptionOptions.init) ?? []
+                Task { @MainActor in self?.interrupted(type, shouldResume: options.contains(.shouldResume)) }
+            }
+            .store(in: &sessionObservers)
+        NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] note in
+                let reason = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt)
+                    .flatMap(AVAudioSession.RouteChangeReason.init)
+                Task { @MainActor in self?.routeChanged(reason) }
+            }
+            .store(in: &sessionObservers)
+    }
+
+    /// A phone call, Siri, an alarm: pause, and resume only if the system says so.
+    func interrupted(_ type: AVAudioSession.InterruptionType?, shouldResume: Bool) {
+        switch type {
+        case .began:
+            resumeAfterInterruption = isPlaying
+            if isPlaying { pause() }
+        case .ended:
+            if resumeAfterInterruption && shouldResume { resume() }
+            resumeAfterInterruption = false
+        default:
+            break
+        }
+    }
+
+    /// Headphones pulled out or Bluetooth gone: never blast the speaker.
+    func routeChanged(_ reason: AVAudioSession.RouteChangeReason?) {
+        if reason == .oldDeviceUnavailable { pause() }
+    }
+
+    /// Cover for the lock screen and Control Centre.
+    func setArtwork(_ image: UIImage, forTrack id: String) {
+        artwork = (id, Self.mediaArtwork(image))
+        updateNowPlayingInfo()
+    }
+
+    /// Built outside the main actor: the system calls the handler on its own queue.
+    private nonisolated static func mediaArtwork(_ image: UIImage) -> MPMediaItemArtwork {
+        MPMediaItemArtwork(boundsSize: image.size) { _ in image }
+    }
+    #endif
 
     // MARK: timeline / scrobble
 
@@ -282,7 +455,7 @@ final class AudioPlayer: ObservableObject {
 
     private func updateNowPlayingInfo() {
         guard let t = current else { return }
-        let info: [String: Any] = [
+        var info: [String: Any] = [
             MPMediaItemPropertyTitle: t.title,
             MPMediaItemPropertyArtist: t.artist,
             MPMediaItemPropertyAlbumTitle: t.album,
@@ -290,10 +463,14 @@ final class AudioPlayer: ObservableObject {
             MPNowPlayingInfoPropertyElapsedPlaybackTime: currentTime,
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,
         ]
+        #if os(iOS)
+        if let artwork, artwork.id == t.id { info[MPMediaItemPropertyArtwork] = artwork.image }
+        #endif
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
     }
 
     private func updateNowPlayingElapsed() {
+        guard current != nil else { return }
         var info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
         info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = currentTime
         info[MPNowPlayingInfoPropertyPlaybackRate] = isPlaying ? 1.0 : 0.0

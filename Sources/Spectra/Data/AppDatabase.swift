@@ -175,11 +175,25 @@ final class AppDatabase {
         let p = try? dbQueue.read { db in
             try String.fetchOne(db, sql: "SELECT localPath FROM track WHERE ratingKey = ? AND localPath IS NOT NULL LIMIT 1", arguments: [key])
         }
-        return (p ?? nil).flatMap { FileManager.default.fileExists(atPath: $0) ? $0 : nil }
+        return (p ?? nil).map(Self.resolvedPath).flatMap { FileManager.default.fileExists(atPath: $0) ? $0 : nil }
+    }
+
+    /// iOS moves the app's container on every update, so downloads are stored
+    /// relative to it there. macOS paths (NAS share) stay absolute.
+    static func storedPath(_ path: String, home: String = NSHomeDirectory()) -> String {
+        #if os(iOS)
+        if path.hasPrefix(home + "/") { return String(path.dropFirst(home.count + 1)) }
+        #endif
+        return path
+    }
+
+    static func resolvedPath(_ stored: String) -> String {
+        stored.hasPrefix("/") ? stored : (NSHomeDirectory() as NSString).appendingPathComponent(stored)
     }
 
     func setLocalPath(_ path: String?, ratingKey: String, title: String?, artist: String?,
                       album: String? = nil, durationMs: Int, codec: String?) {
+        let path = path.map { Self.storedPath($0) }
         try? dbQueue.write { db in
             let n = try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM track WHERE ratingKey = ?", arguments: [ratingKey]) ?? 0
             if n > 0 {
@@ -237,7 +251,11 @@ final class AppDatabase {
     func downloadedTracks() -> [TrackRecord] {
         (try? dbQueue.read { db in
             try TrackRecord.filter(sql: "localPath IS NOT NULL").order(sql: "artistName, albumTitle, trackNumber").fetchAll(db)
-        }) ?? []
+        })?.map { r in
+            var r = r
+            r.localPath = r.localPath.map(Self.resolvedPath)
+            return r
+        } ?? []
     }
 
     func tags() -> [String] {

@@ -6,7 +6,19 @@ import Foundation
 enum PlexIdentity {
     static let product = "Spectra"
     static let version = "1.0"
+    #if os(iOS)
+    static let platform = "iOS"
+    #else
     static let platform = "macOS"
+    #endif
+
+    /// plex.tv, or a local stand-in for tests (debug builds only).
+    static var plexTV: String {
+        #if DEBUG
+        if let test = ProcessInfo.processInfo.environment["SPECTRA_TEST_PLEX_TV"] { return test }
+        #endif
+        return "https://plex.tv"
+    }
 
     static var clientIdentifier: String {
         let key = "plex.clientIdentifier"
@@ -17,7 +29,11 @@ enum PlexIdentity {
     }
 
     static var deviceName: String {
+        #if os(iOS)
+        "iPhone"
+        #else
         Host.current().localizedName ?? "Mac"
+        #endif
     }
 
     /// Common X-Plex-* headers sent on every request.

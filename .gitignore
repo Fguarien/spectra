@@ -11,3 +11,7 @@ Items.db
 # build-time icon artifacts
 Resources/AppIcon.icns
 *.iconset/
+
+# generated (iPhone)
+DerivedData*/
+iPhone/Resources/Info.plist

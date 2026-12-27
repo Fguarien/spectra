@@ -1,6 +1,8 @@
 import Foundation
 import SwiftUI
+#if os(macOS)
 import AppKit
+#endif
 
 /// Top-level app state: accounts, the active music provider, browsing, search,
 /// playlists, ratings and offline downloads. Phase 2: the Plex client is one
@@ -19,6 +21,10 @@ final class AppModel: ObservableObject {
 
     @Published var phase: Phase = .signedOut
     @Published var linkCode: String?          // shown while the user approves in-browser
+    #if os(iOS)
+    @Published var authPage: URL?             // plex.tv page shown in an in-app browser
+    private var linkTask: Task<Void, Never>?
+    #endif
     @Published var serverName = ""
     @Published var statusLabel = "Connecting…"
     @Published var pane: Pane = {
@@ -69,19 +75,28 @@ final class AppModel: ObservableObject {
     private let legacyTokenAccount = "plex.account.token"   // pre-multi-account key
 
     func bootstrap() {
+        #if os(macOS)
         // Grids draw hundreds of covers: keep them in the HTTP cache.
         URLCache.shared = URLCache(memoryCapacity: 128 << 20, diskCapacity: 1 << 30)
         TrackNotifier.shared.requestAuthIfNeeded()
+        MiniPlayer.shared.model = self
+        #else
+        // Plex URLs carry the token: nothing of them is written to a disk cache.
+        URLCache.shared = URLCache(memoryCapacity: 32 << 20, diskCapacity: 0)
+        #endif
         LastFM.shared.start()
         RadioBuilder.shared.model = self
-        MiniPlayer.shared.model = self
         RadioBuilder.shared.start()
         reloadLocalPlaylists()
         DownloadManager.shared.resume = { [weak self] m in self?.download(m) ?? false }
         DownloadManager.shared.migrateLegacyDownloads()
+        #if os(macOS)
         startBackups()
+        #endif
         AudioPlayer.shared.onTrackChange = { [weak self] track in
+            #if os(macOS)
             TrackNotifier.shared.notify(track)
+            #endif
             if let m = track.meta {
                 AppDatabase.shared.recordPlay(m)
                 self?.historyVersion += 1
@@ -147,23 +162,64 @@ final class AppModel: ObservableObject {
     /// Link a new Plex account via the plex.tv PIN flow and make it active.
     func startLink() {
         phase = .linking
-        Task {
+        let link = Task {
             do {
                 let pin = try await auth.requestPIN()
                 linkCode = pin.code
+                #if os(macOS)
                 NSWorkspace.shared.open(auth.authURL(code: pin.code))
+                #else
+                authPage = auth.authURL(code: pin.code)
+                #endif
                 let token = try await auth.pollForToken(pin: pin)
+                #if os(iOS)
+                authPage = nil
+                linkCode = nil
+                #endif
                 let account = Account(id: UUID().uuidString, kind: .plex, name: "Plex")
                 AccountStore.shared.add(account, token: token)
                 AccountStore.shared.activeID = account.id
                 refreshAccounts()
                 connect(account: account)
             } catch {
-                phase = .error("Linking failed: \(error.localizedDescription)")
+                #if os(iOS)
+                if Task.isCancelled { return }
+                authPage = nil
+                linkCode = nil
+                #endif
+                phase = .error(String(localized: "Linking failed: \(error.localizedDescription)"))
             }
         }
+        #if os(iOS)
+        linkTask = link
+        #else
+        _ = link
+        #endif
     }
 
+    #if os(iOS)
+    func cancelLink() {
+        linkTask?.cancel()
+        linkTask = nil
+        authPage = nil
+        linkCode = nil
+        if accounts.isEmpty { phase = .signedOut }
+        else if let active = AccountStore.shared.activeAccount { connect(account: active) }
+    }
+
+    /// Connect again after a failure or a network change: the address chosen
+    /// for a server (home network, remote, relay) may no longer be the right one.
+    func reconnect() {
+        if case .linking = phase { return }
+        guard let active = AccountStore.shared.activeAccount else { return }
+        for account in accounts { pool[account.id] = nil }
+        poolConnected = []
+        provider = nil
+        connect(account: active)
+    }
+    #endif
+
+    #if os(macOS)
     /// Present a folder picker and, on selection, add it as a Local Files
     /// account and make it active. The folder path is the account's "token".
     func promptAddLocalFolder() {
@@ -194,6 +250,7 @@ final class AppModel: ObservableObject {
         let authPath = panel.runModal() == .OK ? panel.url?.path : nil
         addYouTubeMusicAccount(authPath: authPath)
     }
+    #endif
 
     func addYouTubeMusicAccount(authPath: String?) {
         let account = Account(id: UUID().uuidString, kind: .youtubeMusic, name: "YouTube Music")
@@ -253,11 +310,11 @@ final class AppModel: ObservableObject {
 
     private func connect(account: Account) {
         guard let token = AccountStore.shared.token(for: account.id) else {
-            phase = .error("No stored credentials for \(account.name).")
+            phase = .error(String(localized: "No stored credentials for \(account.name)."))
             return
         }
         phase = .loading
-        statusLabel = "Connecting to \(account.name)…"
+        statusLabel = String(localized: "Connecting to \(account.name)…")
         let id = account.id
         let p = pool[id] ?? ProviderFactory.make(for: account, token: token)
         Task {
@@ -276,8 +333,14 @@ final class AppModel: ObservableObject {
                 setPoolArtists(id, artists)
                 phase = .ready
                 connectPool()
+                #if os(iOS)
+                AudioPlayer.shared.rebase { [weak self] t in
+                    guard let self, let m = t.meta, !t.url.isFileURL else { return nil }
+                    return self.provider(for: m)?.playableURL(for: m)
+                }
+                #endif
             } catch {
-                phase = .error("Could not connect to \(account.name): \(error.localizedDescription)")
+                phase = .error(String(localized: "Could not connect to \(account.name): \(error.localizedDescription)"))
             }
         }
     }
@@ -497,9 +560,26 @@ final class AppModel: ObservableObject {
     /// a parked request stays parked.
     @discardableResult
     func download(_ m: PlexMetadata) -> Bool {
+        #if os(macOS)
         guard Storage.isAvailable else { DownloadManager.shared.park(m); return true }
+        #endif
+        #if os(iOS)
+        if provider(for: m) == nil || m.sourceAccountID.map({ !poolConnected.contains($0) }) == true {
+            AudioPlayer.shared.lastError = String(localized: "Not connected to your server.")
+            return false
+        }
+        #endif
         if let id = m.sourceAccountID, pool[id] == nil || !poolConnected.contains(id) { return false }
         guard let p = provider(for: m) else { return false }
+        #if os(iOS)
+        // The file must play offline: codecs iOS can't decode are fetched as the
+        // server's MP3 transcode instead of the original file.
+        let native = AudioCapability.canPlayNatively(m.codec)
+        guard let source = native ? p.downloadURL(for: m) : p.playableURL(for: m) else { return false }
+        DownloadManager.shared.download(m, from: source, ext: native ? (m.codec ?? "m4a") : "mp3",
+                                        coverURL: p.artworkURL(m.thumb ?? m.parentThumb, size: 600))
+        return true
+        #else
         let meta = DownloadManager.Meta(
             ratingKey: m.ratingKey, title: m.title, artist: m.grandparentTitle,
             album: m.parentTitle, index: m.index, durationMs: m.duration ?? 0,
@@ -513,6 +593,7 @@ final class AppModel: ObservableObject {
             DownloadManager.shared.download(meta) { dest in try await p.downloadFile(for: m, to: dest) }
         }
         return true
+        #endif
     }
 
     /// Download every track of an album or playlist (two at a time), and
@@ -532,11 +613,11 @@ final class AppModel: ObservableObject {
             album: albumTitle.isEmpty ? (m.parentTitle ?? "") : albumTitle,
             url: url,
             durationMs: m.duration ?? 0,
-            artworkURL: provider(for: m)?.artworkURL(m.thumb ?? m.parentThumb, size: 300),
+            artworkURL: DownloadManager.cover(beside: url) ?? provider(for: m)?.artworkURL(m.thumb ?? m.parentThumb, size: 300),
             userRating: rating(m.ratingKey) ?? m.userRating.map { Int($0 / 2) },
             sourceAccountID: m.sourceAccountID ?? activeAccountID,
             sourceKind: account(for: m)?.kind,
-            largeArtworkURL: provider(for: m)?.artworkURL(m.thumb ?? m.parentThumb, size: 1200),
+            largeArtworkURL: DownloadManager.cover(beside: url) ?? provider(for: m)?.artworkURL(m.thumb ?? m.parentThumb, size: 1200),
             meta: m.sourceAccountID == nil ? m.tagged(activeAccountID) : m
         )
     }
@@ -578,8 +659,20 @@ final class AppModel: ObservableObject {
             }
         } else {
             let playables = list.compactMap { playable($0, albumTitle: albumTitle, artist: artist) }
-            guard !playables.isEmpty else { return }
+            guard !playables.isEmpty else {
+                #if os(iOS)
+                AudioPlayer.shared.lastError = String(localized: "Not connected to your server.")
+                #endif
+                return
+            }
+            #if os(iOS)
+            // Offline only the downloaded songs are left: start on the chosen
+            // one, not on whatever now sits at its old position.
+            let chosen = playables.firstIndex { $0.id == list[start].ratingKey }
+            AudioPlayer.shared.play(tracks: playables, startAt: chosen ?? min(start, playables.count - 1))
+            #else
             AudioPlayer.shared.play(tracks: playables, startAt: min(start, playables.count - 1))
+            #endif
         }
     }
 
@@ -607,7 +700,11 @@ final class AppModel: ObservableObject {
         guard provider(for: item)?.kind == .local, item.type == "album" else { return nil }
         let artist = item.grandparentTitle ?? item.parentTitle ?? ""
         guard !artist.isEmpty, !["Singles", "Unknown Album"].contains(item.title) else { return nil }
+        #if os(macOS)
         return await ArtworkCache.shared.remoteCover(artist: artist, title: item.title, isAlbum: true)
+        #else
+        return nil   // local folders don't exist on iOS
+        #endif
     }
 
     // MARK: offline playback
@@ -621,7 +718,8 @@ final class AppModel: ObservableObject {
                 id: key, title: r.trackTitle ?? "Unknown",
                 artist: r.artistName ?? "", album: r.albumTitle ?? "",
                 url: URL(fileURLWithPath: path), durationMs: r.durationMs,
-                artworkURL: nil, userRating: r.userRating
+                artworkURL: DownloadManager.cover(beside: URL(fileURLWithPath: path)), userRating: r.userRating,
+                sourceAccountID: activeAccountID
             )
         }
         guard !playables.isEmpty else { return }
@@ -662,6 +760,7 @@ final class AppModel: ObservableObject {
 
     @Published private(set) var historyVersion = 0
 
+    #if os(macOS)
     /// Small modal asking for a name (rename / new playlist).
     func promptName(_ title: String, initial: String) -> String? {
         let alert = NSAlert()
@@ -677,11 +776,14 @@ final class AppModel: ObservableObject {
         return name.isEmpty ? nil : name
     }
 
+    #endif
+
     /// Sidebar « Library » rows: one per source, Local > Plex > YouTube Music.
     var librarySources: [Account] {
         accounts.sorted { (CatalogStore.rank($0.kind), $0.name) < (CatalogStore.rank($1.kind), $1.name) }
     }
 
+    #if os(macOS)
     func renameAccount(_ a: Account) {
         guard let name = promptName("Rename Library", initial: a.name), name != a.name else { return }
         AccountStore.shared.rename(a.id, to: name)
@@ -703,6 +805,21 @@ final class AppModel: ObservableObject {
         openAlbum = nil; searchQuery = ""
         pane = .localPlaylist(id)
     }
+    #else
+    func renameLocalPlaylist(_ p: LocalPlaylist, to name: String) {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, name != p.name else { return }
+        AppDatabase.shared.renameLocalPlaylist(p.id, to: name)
+        reloadLocalPlaylists()
+    }
+
+    func newLocalPlaylist(named name: String, with tracks: [PlexMetadata] = []) {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, let id = AppDatabase.shared.playlistID(named: name, kind: "manual") else { return }
+        if !tracks.isEmpty { _ = AppDatabase.shared.append(tracks, toPlaylist: id) }
+        reloadLocalPlaylists()
+    }
+    #endif
 
     func deleteLocalPlaylist(_ p: LocalPlaylist) {
         AppDatabase.shared.deleteLocalPlaylist(p.id)
@@ -764,6 +881,8 @@ final class AppModel: ObservableObject {
 
     // MARK: database backups on the NAS
 
+    #if os(macOS)
+
     @Published var backupMessage: String?
     private var backupTimer: Timer?
 
@@ -821,6 +940,7 @@ final class AppModel: ObservableObject {
             }
         }
     }
+    #endif
 }
 
 /// One provider's slice of a search result (e.g. "YouTube Music — Songs").

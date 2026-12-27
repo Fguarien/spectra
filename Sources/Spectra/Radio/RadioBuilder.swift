@@ -41,6 +41,15 @@ final class RadioBuilder: ObservableObject {
 
     func start() { importProvisioningFile() }
 
+    var hasKey: Bool { Keychain.get(account: keyAccount) != nil }
+
+    /// Typed in Settings on iOS; an empty value removes the key.
+    func setKey(_ key: String) {
+        let key = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        if key.isEmpty { Keychain.delete(account: keyAccount) } else { Keychain.set(key, account: keyAccount) }
+        objectWillChange.send()
+    }
+
     /// `Application Support/Spectra/litellm-provision.json` = {"key": "sk-…"}.
     private func importProvisioningFile() {
         let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -61,24 +70,24 @@ final class RadioBuilder: ObservableObject {
 
     private func build(seed: PlexMetadata) async {
         let artist = seed.grandparentTitle ?? ""
-        guard !artist.isEmpty else { show("Radio ♥: no artist on “\(seed.title)”."); return }
-        show("Radio ♥: finding tracks like “\(seed.title)”…", sticky: true)
+        guard !artist.isEmpty else { show(String(localized: "Radio ♥: no artist on “\(seed.title)”.")); return }
+        show(String(localized: "Radio ♥: finding tracks like “\(seed.title)”…"), sticky: true)
 
         let target = length
         let maxPicks = target - 1                       // the seed opens the radio
         // Enough candidates for the LLM to choose from and for misses to resolve.
         let candidates = await LastFM.shared.similarTracks(artist: artist, title: seed.title,
                                                            limit: min(100, max(50, target * 2)))
-        guard !candidates.isEmpty else { show("Radio ♥: Last.fm knows nothing similar to “\(seed.title)”."); return }
+        guard !candidates.isEmpty else { show(String(localized: "Radio ♥: Last.fm knows nothing similar to “\(seed.title)”.")); return }
 
-        show("Radio ♥: picking the best of \(candidates.count)…", sticky: true)
+        show(String(localized: "Radio ♥: picking the best of \(candidates.count)…"), sticky: true)
         // Ask for a few extra: some picks won't be found in any source.
         let wanted = min(candidates.count, maxPicks + max(3, maxPicks / 5))
         let order = await llmPicks(seed: "\(artist) — \(seed.title)", candidates: candidates, count: wanted)
             ?? Array(candidates.indices.prefix(wanted))
         let picks = order.filter { candidates.indices.contains($0) }.prefix(wanted).map { candidates[$0] }
 
-        show("Radio ♥: finding \(picks.count) tracks in your sources…", sticky: true)
+        show(String(localized: "Radio ♥: finding \(picks.count) tracks in your sources…"), sticky: true)
         guard let model else { return }
         // At most 4 lookups at once: each may spawn a yt-dlp/ytmusicapi process.
         var found: [Int: PlexMetadata] = [:]
@@ -100,7 +109,7 @@ final class RadioBuilder: ObservableObject {
         guard let id = AppDatabase.shared.playlistID(named: name, kind: "radio") else { return }
         let added = AppDatabase.shared.append(Array(tracks), toPlaylist: id)
         model.reloadLocalPlaylists()
-        show("“\(name)”: \(added) track(s)" + (tracks.count < target ? " — only \(tracks.count) of \(target) found" : ""))
+        show(String(localized: "“\(name)”: \(added) track(s)") + (tracks.count < target ? String(localized: " — only \(tracks.count) of \(target) found") : ""))
     }
 
     private func show(_ s: String, sticky: Bool = false) {
