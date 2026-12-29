@@ -13,7 +13,7 @@ struct SpectraApp: App {
                 .environmentObject(model)
                 .frame(minWidth: 900, minHeight: 600)
                 .background(MainWindowHandle())
-                .onAppear { if !MainWindow.started { MainWindow.started = true; model.bootstrap() } }
+                .onAppear { MainWindow.start(model) }
         }
         .windowStyle(.titleBar)
         .windowToolbarStyle(.unified)
@@ -25,7 +25,10 @@ struct SpectraApp: App {
                 .tint(ThemeManager.shared.accent.color)
         }
 
-        MenuBarExtra(isInserted: $menuBar) { MenuBarContent(model: model) } label: { Image(systemName: "waveform") }
+        MenuBarExtra(isInserted: $menuBar) { MenuBarContent(model: model) } label: {
+            // macOS may relaunch the app without its window: the icon starts it too.
+            Image(systemName: "waveform").onAppear { MainWindow.start(model) }
+        }
     }
 }
 

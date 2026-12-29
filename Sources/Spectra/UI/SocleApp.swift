@@ -114,6 +114,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static var open: (() -> Void)?
     /// The window can close and come back while the music plays: connect the sources only once.
     static var started = false
+
+    static func start(_ model: AppModel) {
+        guard !started else { return }
+        started = true
+        model.bootstrap()
+    }
 }
 
 struct MainWindowHandle: View {
