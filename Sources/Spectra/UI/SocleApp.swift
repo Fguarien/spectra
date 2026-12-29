@@ -99,12 +99,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Journal.add("launch \(AboutTab.version) (\(AboutTab.build))")
     }
 
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // macOS does not always bring the window back at launch: a Dock app must show one.
+        guard UserDefaults.standard.bool(forKey: SocleApp.dockKey) else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            guard !NSApp.windows.contains(where: { $0.isVisible && $0.identifier?.rawValue.hasPrefix("main") == true }) else { return }
+            // Without the menu bar icon nothing has handed over `openWindow` yet: reopen ourselves.
+            if let open = MainWindow.open { open() } else { NSWorkspace.shared.open(Bundle.main.bundleURL) }
+        }
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         !UserDefaults.standard.bool(forKey: SocleApp.menuBarKey)
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
-        if !hasVisibleWindows { MainActor.assumeIsolated { MainWindow.open?() } }
+        if !hasVisibleWindows { MainActor.assumeIsolated { NSApp.activate(ignoringOtherApps: true); MainWindow.open?() } }
         return true
     }
 }
@@ -114,13 +124,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static var open: (() -> Void)?
     /// The window can close and come back while the music plays: connect the sources only once.
     static var started = false
+
+    static func start(_ model: AppModel) {
+        guard !started else { return }
+        started = true
+        model.bootstrap()
+    }
 }
 
 struct MainWindowHandle: View {
     @Environment(\.openWindow) private var openWindow
     var body: some View {
         Color.clear.frame(width: 0, height: 0)
-            .onAppear { MainWindow.open = { NSApp.activate(ignoringOtherApps: true); openWindow(id: "main") } }
+            .onAppear { MainWindow.open = { openWindow(id: "main") } }
     }
 }
 
