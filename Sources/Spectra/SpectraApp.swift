@@ -27,7 +27,7 @@ struct SpectraApp: App {
 
         MenuBarExtra(isInserted: $menuBar) { MenuBarContent(model: model) } label: {
             // macOS may relaunch the app without its window: the icon starts it too.
-            Image(systemName: "waveform").onAppear { MainWindow.start(model) }
+            Image(systemName: "waveform").background(MainWindowHandle()).onAppear { MainWindow.start(model) }
         }
     }
 }
