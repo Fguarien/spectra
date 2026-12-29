@@ -39,6 +39,8 @@ through its public HTTP API; nothing is derived from a proprietary client.
   mounted and resume when it is).
 - **Database backups** — the local database is copied every hour to the storage
   folder's `Backup/`.
+- **Five languages** — French, English, Dutch, German, Spanish, or the system language.
+- **Menu bar, Dock, or both** — with the menu bar icon, the music goes on once the window is closed.
 
 ## Requirements
 
@@ -115,10 +117,10 @@ the key pair once to
 ```
 
 Spectra moves it into the Keychain and deletes the file at next launch. Then
-Settings → Last.fm → Connect.
+Settings → Radio and Last.fm → Connect.
 
 ### LLM curation for Radio ♥ (optional)
-Settings → Radio ♥: an OpenAI-compatible chat-completions URL (LiteLLM, Ollama,
+Settings → Radio and Last.fm: an OpenAI-compatible chat-completions URL (LiteLLM, Ollama,
 OpenAI…) and a model name. The key goes, once, into
 `~/Library/Application Support/Spectra/litellm-provision.json` as
 `{"key": "sk-…"}` — imported into the Keychain, then deleted. Without it, Radio ♥
@@ -136,7 +138,7 @@ your own sources, Last.fm and the LLM endpoint you configure.
 | What | Where |
 |---|---|
 | Database (catalogue cache, playlists, history, likes) | `~/Library/Application Support/Spectra/spectra.sqlite` |
-| Downloads, artwork, backups | Storage folder — Settings → Storage |
+| Downloads, artwork, backups | Storage folder — Settings → Library |
 | Preferences | `defaults read eu.savethemall.spectra` |
 
 ## Layout

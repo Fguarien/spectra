@@ -10,10 +10,10 @@ struct DownloadsView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Text("Downloads").font(.title2).fontWeight(.semibold)
+                Text(tr("Downloads")).font(.title2).fontWeight(.semibold)
                 Spacer()
                 if !records.isEmpty {
-                    Button { model.playDownloaded(records, startAt: 0) } label: { Label("Play All", systemImage: "play.fill") }
+                    Button { model.playDownloaded(records, startAt: 0) } label: { Label(tr("Play All"), systemImage: "play.fill") }
                 }
             }
             .padding(16)
@@ -23,7 +23,7 @@ struct DownloadsView: View {
 
             if records.isEmpty {
                 Spacer()
-                Text("No downloaded tracks.\nUse “Download for Offline” from a track’s menu.")
+                Text(tr("No downloaded tracks.\nUse “Download for Offline” from a track’s menu."))
                     .multilineTextAlignment(.center).foregroundStyle(.secondary)
                 Spacer()
             } else {
@@ -32,7 +32,7 @@ struct DownloadsView: View {
                         HStack {
                             Image(systemName: "arrow.down.circle.fill").foregroundStyle(.secondary)
                             VStack(alignment: .leading) {
-                                Text(pair.element.trackTitle ?? "Unknown")
+                                Text(pair.element.trackTitle ?? tr("Unknown"))
                                 Text("\(pair.element.artistName ?? "") — \(pair.element.albumTitle ?? "")")
                                     .font(.caption).foregroundStyle(.secondary)
                             }

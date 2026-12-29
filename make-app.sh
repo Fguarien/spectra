@@ -38,6 +38,7 @@ rm -rf "${APP}"
 mkdir -p "${APP}/Contents/MacOS" "${APP}/Contents/Resources"
 cp "${BIN}" "${APP}/Contents/MacOS/Spectra"
 cp Resources/Info.plist "${APP}/Contents/Info.plist"
+cp -R Resources/langues/*.lproj "${APP}/Contents/Resources/"
 [ -f "${ICNS}" ] && cp "${ICNS}" "${APP}/Contents/Resources/AppIcon.icns"
 # Bundle the GRDB resource bundle if SwiftPM produced one.
 for b in "${BUILD_DIR}"/*.bundle; do

@@ -10,7 +10,7 @@ enum ProviderKind: String, Codable, Hashable, CaseIterable {
     var label: String {
         switch self {
         case .plex: return "Plex"
-        case .local: return "Local Files"
+        case .local: return String(localized: "Local Files")
         case .youtubeMusic: return "YouTube Music"
         }
     }

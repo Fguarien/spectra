@@ -108,10 +108,14 @@ final class DownloadManager: ObservableObject {
         }
     }
 
+    /// The message shown while requests wait: cleared once they are all replayed.
+    private var parkedMessage: String?
+
     func park(_ m: PlexMetadata) {
         guard !downloaded.contains(m.ratingKey), !parked.contains(m) else { return }
         parked = parked + [m]
-        lastError = "NAS share not mounted — \(parkedCount) download(s) waiting for \(Storage.root.path)."
+        parkedMessage = String(localized: "NAS share not mounted — \(parkedCount) download(s) waiting for \(Storage.root.path).")
+        lastError = parkedMessage
     }
 
     /// Replay parked requests once the share is back. A request whose account
@@ -119,7 +123,7 @@ final class DownloadManager: ObservableObject {
     func replayParked() {
         guard !parked.isEmpty, Storage.isAvailable, let resume else { return }
         parked = parked.filter { !resume($0) }
-        if parked.isEmpty, lastError?.hasPrefix("NAS share") == true { lastError = nil }
+        if parked.isEmpty, lastError != nil, lastError == parkedMessage { lastError = nil }
     }
 
     // MARK: enqueue
@@ -165,7 +169,7 @@ final class DownloadManager: ObservableObject {
         guard let dest = Storage.trackFile(artist: m.artist, album: m.album, index: m.index,
                                            title: m.title, ext: m.ext) else {
             inFlight[m.ratingKey] = nil
-            lastError = "NAS share not mounted — “\(m.title)” not downloaded."
+            lastError = String(localized: "NAS share not mounted — “\(m.title)” not downloaded.")
             return
         }
         do {
@@ -179,7 +183,7 @@ final class DownloadManager: ObservableObject {
             await saveCover(m.coverURL, folder: dest.deletingLastPathComponent())
         } catch {
             try? FileManager.default.removeItem(at: dest)
-            lastError = "Download failed for “\(m.title)”: \(error.localizedDescription)"
+            lastError = String(localized: "Download failed for “\(m.title)”: \(error.localizedDescription)")
         }
         inFlight[m.ratingKey] = nil
     }
@@ -234,7 +238,7 @@ final class DownloadManager: ObservableObject {
                                                 artist: r.artistName, album: r.albumTitle,
                                                 durationMs: r.durationMs, codec: r.codec)
             } catch {
-                lastError = "Could not move “\(r.trackTitle ?? key)” to the NAS: \(error.localizedDescription)"
+                lastError = String(localized: "Could not move “\(r.trackTitle ?? key)” to the NAS: \(error.localizedDescription)")
             }
         }
     }

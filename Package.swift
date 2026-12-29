@@ -20,6 +20,13 @@ let package = Package(
             dependencies: ["Spectra"],
             path: "Tests/SpectraTests",
             swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        // Mac only: the iPhone project takes Tests/SpectraTests whole.
+        .testTarget(
+            name: "SpectraMacTests",
+            dependencies: ["Spectra"],
+            path: "Tests/SpectraMacTests",
+            swiftSettings: [.swiftLanguageMode(.v5)]
         )
     ]
 )

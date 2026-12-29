@@ -10,8 +10,8 @@ struct QueueView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Picker("", selection: $tab) {
-                Text("Playing Next").tag(0)
-                Text("History").tag(1)
+                Text(tr("Playing Next")).tag(0)
+                Text(tr("History")).tag(1)
             }
             .pickerStyle(.segmented).labelsHidden()
             .padding(10)
@@ -19,7 +19,7 @@ struct QueueView: View {
             if tab == 1 {
                 HistoryList()
             } else if player.queue.isEmpty {
-                Spacer(); Text("Queue is empty").foregroundStyle(.secondary).frame(maxWidth: .infinity); Spacer()
+                Spacer(); Text(tr("Queue is empty")).foregroundStyle(.secondary).frame(maxWidth: .infinity); Spacer()
             } else {
                 List {
                     ForEach(Array(player.queue.enumerated()), id: \.element.id) { pair in
@@ -53,7 +53,7 @@ struct HistoryList: View {
     var body: some View {
         Group {
             if items.isEmpty {
-                VStack { Spacer(); Text("Nothing played yet").foregroundStyle(.secondary); Spacer() }
+                VStack { Spacer(); Text(tr("Nothing played yet")).foregroundStyle(.secondary); Spacer() }
                     .frame(maxWidth: .infinity)
             } else {
                 List {
@@ -71,8 +71,8 @@ struct HistoryList: View {
                         .contentShape(Rectangle())
                         .onTapGesture(count: 2) { model.play([it.1], startAt: 0) }
                         .contextMenu {
-                            Button("Play") { model.play([it.1], startAt: 0) }
-                            Button("Play Next") { model.enqueue(it.1, albumTitle: "", artist: "", playNext: true) }
+                            Button(tr("Play")) { model.play([it.1], startAt: 0) }
+                            Button(tr("Play Next")) { model.enqueue(it.1, albumTitle: "", artist: "", playNext: true) }
                         }
                     }
                 }
@@ -81,7 +81,7 @@ struct HistoryList: View {
         }
         .safeAreaInset(edge: .bottom) {
             if !items.isEmpty {
-                Button("Clear History") { AppDatabase.shared.clearHistory(); items = [] }
+                Button(tr("Clear History")) { AppDatabase.shared.clearHistory(); items = [] }
                     .buttonStyle(.borderless).font(.caption).padding(8)
             }
         }

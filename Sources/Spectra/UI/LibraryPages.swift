@@ -31,7 +31,7 @@ func formatDuration(ms: Int) -> String {
 func formatTotal(ms: Int, songs: Int) -> String {
     let min = ms / 60000
     let dur = min >= 60 ? "\(min / 60) h \(min % 60) min" : "\(min) min"
-    return "\(songs) song\(songs == 1 ? "" : "s")" + (ms > 0 ? ", \(dur)" : "")
+    return (songs == 1 ? tr("1 song") : tr("\(songs) songs")) + (ms > 0 ? ", \(dur)" : "")
 }
 
 /// Square cover that fills its cell (grids, headers).
@@ -84,9 +84,9 @@ enum ViewMode: String { case grid, list }
 struct ViewModePicker: View {
     @Binding var mode: ViewMode
     var body: some View {
-        Picker("View", selection: $mode) {
-            Image(systemName: "square.grid.2x2").tag(ViewMode.grid).help("View as Grid")
-            Image(systemName: "list.bullet").tag(ViewMode.list).help("View as List")
+        Picker(tr("View"), selection: $mode) {
+            Image(systemName: "square.grid.2x2").tag(ViewMode.grid).help(tr("View as Grid"))
+            Image(systemName: "list.bullet").tag(ViewMode.list).help(tr("View as List"))
         }
         .pickerStyle(.segmented)
         .fixedSize()
@@ -119,7 +119,7 @@ struct AlbumsPage: View {
     var body: some View {
         Group {
             if albums.isEmpty {
-                EmptyState(text: CatalogStore.shared.syncing.isEmpty ? "No albums" : "Loading your library…")
+                EmptyState(text: CatalogStore.shared.syncing.isEmpty ? tr("No albums") : tr("Loading your library…"))
             } else if mode == .grid {
                 ScrollView {
                     PageTitle(text: title)
@@ -194,15 +194,15 @@ struct AlbumMenu: View {
     let album: CatalogAlbum
 
     var body: some View {
-        Button("Play") { model.play(catalog: album.tracks, startAt: 0) }
-        Button("Shuffle") { model.shuffle(catalog: album.tracks) }
-        Button("Play Next") { for t in album.tracks.reversed() { model.enqueue(t.meta, albumTitle: album.title, artist: album.artist, playNext: true) } }
-        Button("Play Later") { for t in album.tracks { model.enqueue(t.meta, albumTitle: album.title, artist: album.artist, playNext: false) } }
+        Button(tr("Play")) { model.play(catalog: album.tracks, startAt: 0) }
+        Button(tr("Shuffle")) { model.shuffle(catalog: album.tracks) }
+        Button(tr("Play Next")) { for t in album.tracks.reversed() { model.enqueue(t.meta, albumTitle: album.title, artist: album.artist, playNext: true) } }
+        Button(tr("Play Later")) { for t in album.tracks { model.enqueue(t.meta, albumTitle: album.title, artist: album.artist, playNext: false) } }
         Divider()
         AddToPlaylistMenu(tracks: album.tracks.map(\.meta))
-        Button("Download Album") { model.downloadAll(album.tracks.map(\.meta), collection: album.tracks.first?.meta) }
+        Button(tr("Download Album")) { model.downloadAll(album.tracks.map(\.meta), collection: album.tracks.first?.meta) }
         Divider()
-        Button("Go to Artist") { model.openAlbum = nil; model.pane = .artists; ArtistsPage.pending = album.artist }
+        Button(tr("Go to Artist")) { model.openAlbum = nil; model.pane = .artists; ArtistsPage.pending = album.artist }
     }
 }
 
@@ -215,7 +215,7 @@ struct AlbumTable: View {
 
     var body: some View {
         Table(sortOrder.isEmpty ? albums : albums.sorted(using: sortOrder), selection: $selection, sortOrder: $sortOrder) {
-            TableColumn("Album", value: \.title, comparator: .localizedStandard) { a in
+            TableColumn(tr("Album"), value: \.title, comparator: .localizedStandard) { a in
                 HStack(spacing: 8) {
                     ArtworkView(url: model.coverURL(a.coverTrack, size: 80), side: 28)
                     Text(a.title).lineLimit(1)
@@ -223,11 +223,11 @@ struct AlbumTable: View {
                 }
             }
             .width(min: 180, ideal: 320)
-            TableColumn("Artist", value: \.artist, comparator: .localizedStandard)
-            TableColumn("Year", value: \.sortYear) { a in Text(a.year.map(String.init) ?? "") }.width(50)
-            TableColumn("Genre", value: \.sortGenre) { a in Text(a.genre ?? "") }
-            TableColumn("Songs", value: \.tracks.count) { a in Text("\(a.tracks.count)") }.width(50)
-            TableColumn("Date Added", value: \.addedAt) { a in
+            TableColumn(tr("Artist"), value: \.artist, comparator: .localizedStandard)
+            TableColumn(tr("Year"), value: \.sortYear) { a in Text(a.year.map(String.init) ?? "") }.width(50)
+            TableColumn(tr("Genre"), value: \.sortGenre) { a in Text(a.genre ?? "") }
+            TableColumn(tr("Songs"), value: \.tracks.count) { a in Text("\(a.tracks.count)") }.width(50)
+            TableColumn(tr("Date Added"), value: \.addedAt) { a in
                 Text(a.addedAt == .distantPast ? "" : a.addedAt.formatted(date: .abbreviated, time: .omitted))
             }
             .width(100)
@@ -270,11 +270,11 @@ struct AlbumDetailView: View {
                             .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         HStack(spacing: 10) {
                             Button { model.play(catalog: album.tracks, startAt: 0) } label: {
-                                Label("Play", systemImage: "play.fill").frame(width: 90)
+                                Label(tr("Play"), systemImage: "play.fill").frame(width: 90)
                             }
                             .buttonStyle(.borderedProminent)
                             Button { model.shuffle(catalog: album.tracks) } label: {
-                                Label("Shuffle", systemImage: "shuffle").frame(width: 90)
+                                Label(tr("Shuffle"), systemImage: "shuffle").frame(width: 90)
                             }
                             .buttonStyle(.borderedProminent)
                             Spacer().frame(width: 8)
@@ -297,7 +297,7 @@ struct AlbumDetailView: View {
                 Text(formatTotal(ms: album.durationMs, songs: album.tracks.count))
                     .font(.callout).foregroundStyle(.secondary)
                 HStack(spacing: 6) {
-                    Text("From").font(.caption).foregroundStyle(.tertiary)
+                    Text(tr("From")).font(.caption).foregroundStyle(.tertiary)
                     ForEach(album.accountIDs, id: \.self) { SourceIcon(accountID: $0) }
                 }
             }
@@ -355,9 +355,9 @@ struct SongsPage: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PageTitle(text: "Songs", subtitle: catalog.tracks.isEmpty ? nil : "\(catalog.tracks.count)")
+            PageTitle(text: tr("Songs"), subtitle: catalog.tracks.isEmpty ? nil : "\(catalog.tracks.count)")
             if catalog.tracks.isEmpty {
-                EmptyState(text: catalog.syncing.isEmpty ? "No songs" : "Loading your library…")
+                EmptyState(text: catalog.syncing.isEmpty ? tr("No songs") : tr("Loading your library…"))
             } else {
                 SongsTable(tracks: catalog.tracks, key: "songs", defaultSort: [KeyPathComparator(\.title, comparator: .localizedStandard)])
             }
@@ -407,7 +407,7 @@ struct SongsTable: View {
             .width(min: 24, ideal: 30, max: 50)
             .customizationID("status")
             .disabledCustomizationBehavior(.visibility)
-            TableColumn("Title", value: \.title, comparator: .localizedStandard) { t in
+            TableColumn(tr("Title"), value: \.title, comparator: .localizedStandard) { t in
                 Text(t.title).lineLimit(1)
                     .foregroundStyle(player.current?.id == t.ratingKey ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
             }
@@ -418,31 +418,31 @@ struct SongsTable: View {
             }
             .width(22)
             .customizationID("love")
-            TableColumn("Time", value: \.durationMs) { t in
+            TableColumn(tr("Time"), value: \.durationMs) { t in
                 Text(formatDuration(ms: t.durationMs)).monospacedDigit().foregroundStyle(.secondary)
             }
             .width(min: 40, ideal: 50, max: 80)
             .customizationID("time")
-            TableColumn("Artist", value: \.artist, comparator: .localizedStandard)
+            TableColumn(tr("Artist"), value: \.artist, comparator: .localizedStandard)
                 .width(min: 80, ideal: 180)
                 .customizationID("artist")
-            TableColumn("Album", value: \.album, comparator: .localizedStandard)
+            TableColumn(tr("Album"), value: \.album, comparator: .localizedStandard)
                 .width(min: 80, ideal: 200)
                 .customizationID("album")
-            TableColumn("Genre", value: \.sortGenre, comparator: .localizedStandard) { t in Text(t.genre ?? "") }
+            TableColumn(tr("Genre"), value: \.sortGenre, comparator: .localizedStandard) { t in Text(t.genre ?? "") }
                 .width(min: 60, ideal: 110)
                 .customizationID("genre")
-            TableColumn("Year", value: \.sortYear) { t in Text(t.year.map(String.init) ?? "") }
+            TableColumn(tr("Year"), value: \.sortYear) { t in Text(t.year.map(String.init) ?? "") }
                 .width(min: 40, ideal: 50, max: 70)
                 .customizationID("year")
                 .defaultVisibility(.hidden)
-            TableColumn("Date Added", value: \.addedAt) { t in
+            TableColumn(tr("Date Added"), value: \.addedAt) { t in
                 Text(t.addedAt == .distantPast ? "" : t.addedAt.formatted(date: .abbreviated, time: .omitted))
             }
             .width(min: 70, ideal: 100)
             .customizationID("added")
             .defaultVisibility(.hidden)
-            TableColumn("Source") { t in SourceIcon(accountID: t.accountID) }
+            TableColumn(tr("Source")) { t in SourceIcon(accountID: t.accountID) }
                 .width(min: 30, ideal: 44, max: 60)
                 .customizationID("source")
         }
@@ -467,36 +467,36 @@ struct SongsMenu: View {
 
     var body: some View {
         let first = tracks[0]
-        Button("Play") {
+        Button(tr("Play")) {
             if let i = context.firstIndex(of: first) { model.play(catalog: context, startAt: i) }
             else { model.play(catalog: tracks, startAt: 0) }
         }
-        Button("Play Next") { for t in tracks.reversed() { model.enqueue(t.meta, albumTitle: t.album, artist: t.artist, playNext: true) } }
-        Button("Play Later") { for t in tracks { model.enqueue(t.meta, albumTitle: t.album, artist: t.artist, playNext: false) } }
+        Button(tr("Play Next")) { for t in tracks.reversed() { model.enqueue(t.meta, albumTitle: t.album, artist: t.artist, playNext: true) } }
+        Button(tr("Play Later")) { for t in tracks { model.enqueue(t.meta, albumTitle: t.album, artist: t.artist, playNext: false) } }
         Divider()
-        Button(model.isLiked(first.meta) ? "Unlove ♥" : "Love ♥") { for t in tracks { model.toggleLike(t.meta) } }
+        Button(model.isLiked(first.meta) ? tr("Unlove ♥") : tr("Love ♥")) { for t in tracks { model.toggleLike(t.meta) } }
         if tracks.count == 1 {
-            Menu("Rate") {
+            Menu(tr("Rate")) {
                 ForEach(0...5, id: \.self) { n in
-                    Button(n == 0 ? "No rating" : String(repeating: "★", count: n)) { model.rate(first.meta, stars: n) }
+                    Button(n == 0 ? tr("No rating") : String(repeating: "★", count: n)) { model.rate(first.meta, stars: n) }
                 }
             }
         }
         AddToPlaylistMenu(tracks: tracks.map(\.meta))
         Divider()
         if tracks.allSatisfy({ DownloadManager.shared.isDownloaded($0.ratingKey) }) {
-            Button("Remove Download") { for t in tracks { DownloadManager.shared.removeDownload(ratingKey: t.ratingKey) } }
+            Button(tr("Remove Download")) { for t in tracks { DownloadManager.shared.removeDownload(ratingKey: t.ratingKey) } }
         } else {
-            Button("Download") { model.downloadAll(tracks.map(\.meta)) }
+            Button(tr("Download")) { model.downloadAll(tracks.map(\.meta)) }
         }
         Divider()
-        Button("Go to Album") {
+        Button(tr("Go to Album")) {
             if let a = CatalogStore.shared.albums.first(where: { $0.id == first.albumKey }) { model.openAlbum = a }
         }
-        Button("Go to Artist") { model.openAlbum = nil; ArtistsPage.pending = first.albumArtist; model.pane = .artists }
+        Button(tr("Go to Artist")) { model.openAlbum = nil; ArtistsPage.pending = first.albumArtist; model.pane = .artists }
         if let onRemove {
             Divider()
-            Button("Remove from Playlist", role: .destructive) { for t in tracks { onRemove(t) } }
+            Button(tr("Remove from Playlist"), role: .destructive) { for t in tracks { onRemove(t) } }
         }
     }
 }
@@ -507,7 +507,7 @@ struct AddToPlaylistMenu: View {
     let tracks: [PlexMetadata]
 
     var body: some View {
-        Menu("Add to Playlist") {
+        Menu(tr("Add to Playlist")) {
             ForEach(model.localPlaylists) { pl in
                 Button(pl.name) {
                     _ = AppDatabase.shared.append(tracks, toPlaylist: pl.id)
@@ -519,7 +519,7 @@ struct AddToPlaylistMenu: View {
                 Button(pl.title) { model.addToPlaylist(pl, tracks: tracks) }
             }
             Divider()
-            Button("New Playlist…") { model.newLocalPlaylist(with: tracks) }
+            Button(tr("New Playlist…")) { model.newLocalPlaylist(with: tracks) }
         }
     }
 }
@@ -554,15 +554,15 @@ struct ArtistsPage: View {
     @ViewBuilder private var grid: some View {
         if let a = catalog.artists.first(where: { $0.id == gridOpen }) {
             VStack(alignment: .leading, spacing: 0) {
-                Button { gridOpen = nil } label: { Label("Artists", systemImage: "chevron.left") }
+                Button { gridOpen = nil } label: { Label(tr("Artists"), systemImage: "chevron.left") }
                     .buttonStyle(.borderless).padding([.top, .leading], 16)
                 ArtistDetail(artist: a)
             }
         } else if catalog.artists.isEmpty {
-            EmptyState(text: catalog.syncing.isEmpty ? "No artists" : "Loading your library…")
+            EmptyState(text: catalog.syncing.isEmpty ? tr("No artists") : tr("Loading your library…"))
         } else {
             ScrollView {
-                PageTitle(text: "Artists", subtitle: "\(catalog.artists.count)")
+                PageTitle(text: tr("Artists"), subtitle: "\(catalog.artists.count)")
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 140, maximum: 200), spacing: 22, alignment: .top)],
                           alignment: .leading, spacing: 26) {
                     ForEach(catalog.artists) { a in
@@ -570,14 +570,14 @@ struct ArtistsPage: View {
                             CoverView(url: model.coverURL(a.albums.first?.coverTrack, size: 400), radius: 0)
                                 .clipShape(Circle())
                             Text(a.name).font(.callout.weight(.medium)).lineLimit(1)
-                            Text(a.albums.count == 1 ? "1 album" : "\(a.albums.count) albums")
+                            Text(a.albums.count == 1 ? tr("1 album") : tr("\(a.albums.count) albums"))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         .contentShape(Rectangle())
                         .onTapGesture { gridOpen = a.id }
                         .contextMenu {
-                            Button("Play") { model.play(catalog: a.albums.flatMap(\.tracks), startAt: 0) }
-                            Button("Shuffle") { model.shuffle(catalog: a.albums.flatMap(\.tracks)) }
+                            Button(tr("Play")) { model.play(catalog: a.albums.flatMap(\.tracks), startAt: 0) }
+                            Button(tr("Shuffle")) { model.shuffle(catalog: a.albums.flatMap(\.tracks)) }
                         }
                     }
                 }
@@ -589,7 +589,7 @@ struct ArtistsPage: View {
     private var split: some View {
         HSplitView {
             VStack(spacing: 0) {
-                TextField("Filter", text: $filter)
+                TextField(tr("Filter"), text: $filter)
                     .textFieldStyle(.roundedBorder).padding(8)
                 List(selection: $selected) {
                     ForEach(visible) { a in
@@ -613,7 +613,7 @@ struct ArtistsPage: View {
                 if let a = catalog.artists.first(where: { $0.id == selected }) {
                     ArtistDetail(artist: a)
                 } else {
-                    EmptyState(text: catalog.artists.isEmpty ? "No artists" : "Select an artist")
+                    EmptyState(text: catalog.artists.isEmpty ? tr("No artists") : tr("Select an artist"))
                 }
             }
             .frame(minWidth: 380, maxWidth: .infinity, maxHeight: .infinity)
@@ -650,7 +650,7 @@ struct ArtistDetail: View {
                     Text(artist.name).font(.system(size: 30, weight: .bold))
                     Spacer()
                     Button { model.shuffle(catalog: artist.albums.flatMap(\.tracks)) } label: {
-                        Label("Shuffle", systemImage: "shuffle")
+                        Label(tr("Shuffle"), systemImage: "shuffle")
                     }
                     .buttonStyle(.borderedProminent)
                 }
@@ -703,7 +703,7 @@ struct GenresPage: View {
                         AlbumGrid(albums: g.albums).padding(.horizontal, 24).padding(.bottom, 24)
                     }
                 } else {
-                    EmptyState(text: catalog.genres.isEmpty ? "No genres (YouTube Music gives none)" : "Select a genre")
+                    EmptyState(text: catalog.genres.isEmpty ? tr("No genres (YouTube Music gives none)") : tr("Select a genre"))
                 }
             }
             .frame(minWidth: 380, maxWidth: .infinity, maxHeight: .infinity)
@@ -751,7 +751,7 @@ struct PlaylistPage: View {
 
     private var title: String {
         switch source {
-        case .loved: return "Favourite Songs"
+        case .loved: return tr("Favourite Songs")
         case .remote(let p): return p.title
         case .local(let p): return p.name
         }
@@ -760,8 +760,8 @@ struct PlaylistPage: View {
     private var isLocal: Bool { if case .local = source { return true } else { return false } }
 
     private var emptyText: String {
-        if case .loved = source { return "Love a song (♥) and it shows up here" }
-        return "This playlist is empty"
+        if case .loved = source { return tr("Love a song (♥) and it shows up here") }
+        return tr("This playlist is empty")
     }
 
     private var removeAction: ((CatalogTrack) -> Void)? {
@@ -779,7 +779,7 @@ struct PlaylistPage: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.system(size: 28, weight: .bold)).lineLimit(2)
                     .onTapGesture(count: 2) { if case .local(let p) = source { model.renameLocalPlaylist(p) } }
-                    .help(isLocal ? "Double-click to rename" : "")
+                    .help(isLocal ? tr("Double-click to rename") : "")
                 HStack(spacing: 6) {
                     Text(formatTotal(ms: tracks.reduce(0) { $0 + $1.durationMs }, songs: tracks.count))
                     if case .remote(let p) = source { SourceIcon(accountID: p.sourceAccountID) }
@@ -788,13 +788,13 @@ struct PlaylistPage: View {
                 .font(.callout).foregroundStyle(.secondary)
                 HStack(spacing: 10) {
                     Button { model.play(catalog: tracks, startAt: 0) } label: {
-                        Label("Play", systemImage: "play.fill").frame(width: 90)
+                        Label(tr("Play"), systemImage: "play.fill").frame(width: 90)
                     }
                     Button { model.shuffle(catalog: tracks) } label: {
-                        Label("Shuffle", systemImage: "shuffle").frame(width: 90)
+                        Label(tr("Shuffle"), systemImage: "shuffle").frame(width: 90)
                     }
                     Button { download() } label: { Image(systemName: "arrow.down.circle") }
-                        .buttonStyle(.borderless).help("Download Playlist")
+                        .buttonStyle(.borderless).help(tr("Download Playlist"))
                 }
                 .buttonStyle(.borderedProminent).controlSize(.large)
                 .padding(.top, 8)
@@ -884,14 +884,14 @@ struct SourcePage: View {
     @AppStorage("source.tab") private var tab = "albums"
 
     var body: some View {
-        let name = model.accounts.first { $0.id == accountID }?.name ?? "Library"
+        let name = model.accounts.first { $0.id == accountID }?.name ?? tr("Library")
         Group {
             if let lib, loadedFor == accountID {
                 if tab == "songs" {
                     VStack(spacing: 0) {
-                        PageTitle(text: name, subtitle: "\(lib.tracks.count) songs")
+                        PageTitle(text: name, subtitle: tr("\(lib.tracks.count) songs"))
                         if lib.tracks.isEmpty {
-                            EmptyState(text: catalog.syncing.contains(accountID) ? "Loading this library…" : "No songs")
+                            EmptyState(text: catalog.syncing.contains(accountID) ? tr("Loading this library…") : tr("No songs"))
                         } else {
                             SongsTable(tracks: lib.tracks, key: "source",
                                        defaultSort: [KeyPathComparator(\.title, comparator: .localizedStandard)])
@@ -906,9 +906,9 @@ struct SourcePage: View {
         }
         .toolbar {
             ToolbarItem {
-                Picker("Show", selection: $tab) {
-                    Text("Albums").tag("albums")
-                    Text("Songs").tag("songs")
+                Picker(tr("Show"), selection: $tab) {
+                    Text(tr("Albums")).tag("albums")
+                    Text(tr("Songs")).tag("songs")
                 }
                 .pickerStyle(.segmented)
             }
@@ -931,7 +931,7 @@ struct RecentlyPlayedPage: View {
     @State private var albums: [CatalogAlbum] = []
 
     var body: some View {
-        AlbumsPage(title: "Recently Played", albums: albums, modeKey: "played")
+        AlbumsPage(title: tr("Recently Played"), albums: albums, modeKey: "played")
             .task(id: "\(model.historyVersion)|\(catalog.version)") {
                 let byID = Dictionary(catalog.albums.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
                 var seen = Set<String>(), out: [CatalogAlbum] = []

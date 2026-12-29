@@ -17,7 +17,7 @@ struct MusicWindow: View {
             ContentRouter()
                 .frame(minWidth: 520, maxWidth: .infinity, maxHeight: .infinity)
         }
-        .searchable(text: $model.searchQuery, placement: .sidebar, prompt: "Search")
+        .searchable(text: $model.searchQuery, placement: .sidebar, prompt: tr("Search"))
         .onSubmit(of: .search) { model.runSearch(model.searchQuery) }
         .onChange(of: model.searchQuery) { _, q in
             if q.isEmpty { model.searchHits = [] } else { model.scheduleSearch() }
@@ -30,11 +30,11 @@ struct MusicWindow: View {
             ToolbarItem(placement: .principal) { LCDView(fullScreen: $fullScreen) }
             ToolbarItemGroup(placement: .primaryAction) {
                 VolumeControl()
-                AirPlayButton().frame(width: 28, height: 22).help("AirPlay")
+                AirPlayButton().frame(width: 28, height: 22).help(tr("AirPlay"))
                 Button { MiniPlayer.shared.toggle() } label: { Image(systemName: "pip") }
-                    .help("Mini Player (⇧⌘M)")
+                    .help(tr("Mini Player (⇧⌘M)"))
                 Button { showQueue.toggle() } label: { Image(systemName: "list.bullet") }
-                    .help("Playing Next (⌥⌘U)")
+                    .help(tr("Playing Next (⌥⌘U)"))
                     .keyboardShortcut("u", modifiers: [.command, .option])
             }
         }
@@ -60,36 +60,36 @@ struct MusicSidebar: View {
     var body: some View {
         List(selection: Binding(get: { model.pane },
                                 set: { model.pane = $0; model.openAlbum = nil; model.searchQuery = "" })) {
-            Section("All Libraries") {
-                row(.recentlyAdded, "Recently Added", "clock")
-                row(.recentlyPlayed, "Recently Played", "clock.arrow.circlepath")
-                row(.artists, "Artists", "music.mic")
-                row(.albums, "Albums", "square.stack")
-                row(.songs, "Songs", "music.note")
-                row(.genres, "Genres", "guitars")
-                row(.downloads, "Downloaded", "arrow.down.circle")
+            Section(tr("All Libraries")) {
+                row(.recentlyAdded, tr("Recently Added"), "clock")
+                row(.recentlyPlayed, tr("Recently Played"), "clock.arrow.circlepath")
+                row(.artists, tr("Artists"), "music.mic")
+                row(.albums, tr("Albums"), "square.stack")
+                row(.songs, tr("Songs"), "music.note")
+                row(.genres, tr("Genres"), "guitars")
+                row(.downloads, tr("Downloaded"), "arrow.down.circle")
             }
-            Section("Library") {
+            Section(tr("Library")) {
                 ForEach(model.librarySources) { acc in
                     Label(acc.name, systemImage: acc.kind.systemImage)
                         .tag(AppModel.Pane.source(acc.id))
                         .contextMenu {
-                            Button("Rename…") { model.renameAccount(acc) }
-                            Button("Refresh") { if let p = model.pool[acc.id] { CatalogStore.shared.refresh(accountID: acc.id, provider: p) } }
+                            Button(tr("Rename…")) { model.renameAccount(acc) }
+                            Button(tr("Refresh")) { if let p = model.pool[acc.id] { CatalogStore.shared.refresh(accountID: acc.id, provider: p) } }
                         }
                 }
             }
-            Section("Playlists") {
-                row(.loved, "Favourite Songs", "heart.fill")
+            Section(tr("Playlists")) {
+                row(.loved, tr("Favourite Songs"), "heart.fill")
                 ForEach(model.localPlaylists) { pl in
                     Label(pl.name, systemImage: pl.kind == "radio" ? "dot.radiowaves.left.and.right" : "music.note.list")
                         .tag(AppModel.Pane.localPlaylist(pl.id))
                         .contextMenu {
-                            Button("Play") { model.play(model.localPlaylistTracks(pl), startAt: 0) }
-                            Button("Download Playlist") { model.downloadAll(model.localPlaylistTracks(pl)) }
-                            Button("Rename…") { model.renameLocalPlaylist(pl) }
+                            Button(tr("Play")) { model.play(model.localPlaylistTracks(pl), startAt: 0) }
+                            Button(tr("Download Playlist")) { model.downloadAll(model.localPlaylistTracks(pl)) }
+                            Button(tr("Rename…")) { model.renameLocalPlaylist(pl) }
                             Divider()
-                            Button("Delete Playlist", role: .destructive) { model.deleteLocalPlaylist(pl) }
+                            Button(tr("Delete Playlist"), role: .destructive) { model.deleteLocalPlaylist(pl) }
                         }
                 }
                 ForEach(model.allPlaylists) { pl in
@@ -101,8 +101,8 @@ struct MusicSidebar: View {
                     .overlay(alignment: .trailing) { SourceIcon(accountID: pl.sourceAccountID) }
                     .tag(AppModel.Pane.playlist(pl))
                     .contextMenu {
-                        Button("Play") { Task { model.play(await model.playlistTracks(pl), startAt: 0) } }
-                        Button("Download Playlist") {
+                        Button(tr("Play")) { Task { model.play(await model.playlistTracks(pl), startAt: 0) } }
+                        Button(tr("Download Playlist")) {
                             Task { model.downloadAll(await model.playlistTracks(pl), collection: pl) }
                         }
                     }
@@ -121,7 +121,7 @@ struct MusicSidebar: View {
         if !catalog.syncing.isEmpty {
             HStack(spacing: 6) {
                 ProgressView().controlSize(.small)
-                Text("Updating library…").font(.caption).foregroundStyle(.secondary)
+                Text(tr("Updating library…")).font(.caption).foregroundStyle(.secondary)
                 Spacer()
             }
             .padding(10)
@@ -160,11 +160,11 @@ struct ContentRouter: View {
             } else {
                 switch model.pane {
                 case .recentlyAdded:
-                    AlbumsPage(title: "Recently Added", albums: recent, modeKey: "recent")
+                    AlbumsPage(title: tr("Recently Added"), albums: recent, modeKey: "recent")
                 case .recentlyPlayed:
                     RecentlyPlayedPage()
                 case .albums:
-                    AlbumsPage(title: "Albums", albums: catalog.albums, modeKey: "albums")
+                    AlbumsPage(title: tr("Albums"), albums: catalog.albums, modeKey: "albums")
                 case .songs:
                     SongsPage()
                 case .artists:
@@ -185,7 +185,7 @@ struct ContentRouter: View {
                     if let pl = model.localPlaylists.first(where: { $0.id == id }) {
                         PlaylistPage(source: .local(pl))
                     } else {
-                        EmptyState(text: "Playlist not found")
+                        EmptyState(text: tr("Playlist not found"))
                     }
                 }
             }
@@ -194,7 +194,7 @@ struct ContentRouter: View {
             if model.openAlbum != nil {
                 ToolbarItem(placement: .navigation) {
                     Button { model.openAlbum = nil } label: { Image(systemName: "chevron.left") }
-                        .help("Back")
+                        .help(tr("Back"))
                         .keyboardShortcut("[", modifiers: .command)
                 }
             }
@@ -225,19 +225,19 @@ struct TransportControls: View {
                 Image(systemName: "shuffle")
                     .foregroundStyle(player.shuffle ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             }
-            .help("Shuffle")
-            Button { player.previous() } label: { Image(systemName: "backward.fill") }.help("Previous")
+            .help(tr("Shuffle"))
+            Button { player.previous() } label: { Image(systemName: "backward.fill") }.help(tr("Previous"))
             Button { player.togglePlayPause() } label: {
                 Image(systemName: player.isPlaying ? "pause.fill" : "play.fill").font(.title2)
                     .frame(width: 26)
             }
-            .help(player.isPlaying ? "Pause" : "Play")
-            Button { player.next() } label: { Image(systemName: "forward.fill") }.help("Next")
+            .help(player.isPlaying ? tr("Pause") : tr("Play"))
+            Button { player.next() } label: { Image(systemName: "forward.fill") }.help(tr("Next"))
             Button { player.cycleRepeat() } label: {
                 Image(systemName: player.repeatMode == .one ? "repeat.1" : "repeat")
                     .foregroundStyle(player.repeatMode == .off ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
             }
-            .help("Repeat")
+            .help(tr("Repeat"))
         }
         .buttonStyle(.borderless)
         .padding(.horizontal, 4)
@@ -255,7 +255,7 @@ struct VolumeControl: View {
                 .frame(width: 90)
             Image(systemName: "speaker.wave.3.fill").font(.caption).foregroundStyle(.secondary)
         }
-        .help("Volume")
+        .help(tr("Volume"))
     }
 }
 
@@ -285,7 +285,7 @@ struct LCDView: View {
             ArtworkView(url: player.current?.artworkURL, side: 38)
                 .clipShape(RoundedRectangle(cornerRadius: 3))
                 .onTapGesture { if player.current != nil { fullScreen = true } }
-                .help("Full Screen Player")
+                .help(tr("Full Screen Player"))
             ZStack {
                 if let t = player.current {
                     VStack(spacing: 1) {
