@@ -16,9 +16,9 @@ struct NowPlayingView: View {
                     .aspectRatio(1, contentMode: .fit)
                     .shadow(radius: 18, y: 8)
                     .onTapGesture(count: 2) { fullCover = true }
-                    .help("Double-click to enlarge")
+                    .help(tr("Double-click to enlarge"))
                 VStack(spacing: 4) {
-                    Text(player.current?.title ?? "Not playing")
+                    Text(player.current?.title ?? tr("Not playing"))
                         .font(.title2).fontWeight(.semibold).lineLimit(2).multilineTextAlignment(.center)
                     Text(player.current?.artist ?? "").font(.title3).foregroundStyle(.secondary)
                     if let album = player.current?.album, !album.isEmpty {

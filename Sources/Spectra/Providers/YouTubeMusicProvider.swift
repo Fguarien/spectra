@@ -255,9 +255,9 @@ enum YTError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .noBinary:
-            return "yt-dlp was not found. Install the macOS build at /usr/local/bin/yt-dlp."
+            return String(localized: "yt-dlp was not found. Install the macOS build at /usr/local/bin/yt-dlp.")
         case .ytdlp(let m):
-            return "YouTube Music error: \(m)"
+            return String(localized: "YouTube Music error: \(m)")
         }
     }
 }

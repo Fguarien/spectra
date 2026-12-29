@@ -312,7 +312,7 @@ enum LocalFilesError: LocalizedError {
     case noFolder(String)
     var errorDescription: String? {
         switch self {
-        case .noFolder(let p): return "Music folder not found: \(p)"
+        case .noFolder(let p): return String(localized: "Music folder not found: \(p)")
         }
     }
 }

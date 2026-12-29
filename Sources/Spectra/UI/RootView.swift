@@ -7,7 +7,6 @@ struct RootView: View {
     var body: some View {
         content
             .tint(theme.accent.color)
-            .preferredColorScheme(theme.appearance.colorScheme)
             .dynamicTypeSize(theme.textSize.dynamicTypeSize)
     }
 
@@ -23,7 +22,7 @@ struct RootView: View {
             VStack(spacing: 16) {
                 Image(systemName: "exclamationmark.triangle").font(.largeTitle)
                 Text(message).multilineTextAlignment(.center).padding(.horizontal, 40)
-                Button("Sign out") { model.signOut() }
+                Button(tr("Sign out")) { model.signOut() }
             }
         }
     }

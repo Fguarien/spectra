@@ -53,8 +53,8 @@ struct SearchView: View {
                             ProgressView()
                         } else {
                             Image(systemName: "magnifyingglass").font(.largeTitle).foregroundStyle(.secondary)
-                            Text(model.searchQuery.isEmpty ? "Search all your sources from the toolbar"
-                                                           : "No results")
+                            Text(model.searchQuery.isEmpty ? tr("Search all your sources from the toolbar")
+                                                           : tr("No results"))
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -62,8 +62,8 @@ struct SearchView: View {
                 } else {
                     List {
                         if all.count > 1 {
-                            Picker("Source", selection: $sourceFilter) {
-                                Text("All Sources").tag(String?.none)
+                            Picker(tr("Source"), selection: $sourceFilter) {
+                                Text(tr("All Sources")).tag(String?.none)
                                 ForEach(all) { b in
                                     Label(b.account.name, systemImage: b.account.kind.systemImage)
                                         .tag(String?.some(b.id))
@@ -74,7 +74,7 @@ struct SearchView: View {
                             .padding(.vertical, 4)
                         }
                         if !albums.isEmpty {
-                            Section("Albums in Your Library") {
+                            Section(tr("Albums in Your Library")) {
                                 ScrollView(.horizontal, showsIndicators: false) {
                                     HStack(alignment: .top, spacing: 16) {
                                         ForEach(albums) { AlbumCell(album: $0).frame(width: 140) }
@@ -190,7 +190,7 @@ struct SearchDrillView: View {
                 ProgressView().controlSize(.large)
             } else if kind == "artist" {
                 List {
-                    Section("Albums") {
+                    Section(tr("Albums")) {
                         ForEach(children) { album in
                             NavigationLink {
                                 SearchDrillView(item: album, kind: "album")
@@ -206,7 +206,7 @@ struct SearchDrillView: View {
                         Button {
                             model.play(children, startAt: 0,
                                        albumTitle: item.title, artist: item.parentTitle ?? "")
-                        } label: { Label("Play", systemImage: "play.fill") }
+                        } label: { Label(tr("Play"), systemImage: "play.fill") }
                     }
                     ForEach(Array(children.enumerated()), id: \.element.ratingKey) { pair in
                         TrackRow(index: pair.offset, track: pair.element,

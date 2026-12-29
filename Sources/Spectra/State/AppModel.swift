@@ -26,7 +26,7 @@ final class AppModel: ObservableObject {
     private var linkTask: Task<Void, Never>?
     #endif
     @Published var serverName = ""
-    @Published var statusLabel = "Connecting…"
+    @Published var statusLabel = String(localized: "Connecting…")
     @Published var pane: Pane = {
         switch UserDefaults.standard.string(forKey: "sidebar.pane") {
         case "recentlyAdded": return .recentlyAdded
@@ -227,8 +227,8 @@ final class AppModel: ObservableObject {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
-        panel.prompt = "Add"
-        panel.message = "Choose your music folder (an Artist / Album / Track layout works best)."
+        panel.prompt = String(localized: "Add")
+        panel.message = String(localized: "Choose your music folder (an Artist / Album / Track layout works best).")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         addLocalAccount(path: url.path)
     }
@@ -241,8 +241,8 @@ final class AppModel: ObservableObject {
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
-        panel.prompt = "Use"
-        panel.message = "Choose your ytmusicapi browser.json for your library, or Cancel for search-only."
+        panel.prompt = String(localized: "Use")
+        panel.message = String(localized: "Choose your ytmusicapi browser.json for your library, or Cancel for search-only.")
         let defaultDir = (NSHomeDirectory() as NSString).appendingPathComponent("Developer/spectra-ytmusic")
         if FileManager.default.fileExists(atPath: defaultDir) {
             panel.directoryURL = URL(fileURLWithPath: defaultDir)
@@ -768,8 +768,8 @@ final class AppModel: ObservableObject {
         let field = NSTextField(string: initial)
         field.frame = NSRect(x: 0, y: 0, width: 280, height: 24)
         alert.accessoryView = field
-        alert.addButton(withTitle: "OK")
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: String(localized: "OK"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
         alert.window.initialFirstResponder = field
         guard alert.runModal() == .alertFirstButtonReturn else { return nil }
         let name = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -785,20 +785,20 @@ final class AppModel: ObservableObject {
 
     #if os(macOS)
     func renameAccount(_ a: Account) {
-        guard let name = promptName("Rename Library", initial: a.name), name != a.name else { return }
+        guard let name = promptName(String(localized: "Rename Library"), initial: a.name), name != a.name else { return }
         AccountStore.shared.rename(a.id, to: name)
         accounts = AccountStore.shared.accounts
     }
 
     func renameLocalPlaylist(_ p: LocalPlaylist) {
-        guard let name = promptName("Rename Playlist", initial: p.name), name != p.name else { return }
+        guard let name = promptName(String(localized: "Rename Playlist"), initial: p.name), name != p.name else { return }
         AppDatabase.shared.renameLocalPlaylist(p.id, to: name)
         reloadLocalPlaylists()
     }
 
     /// New Spectra playlist (optionally seeded), named by the user, then shown.
     func newLocalPlaylist(with tracks: [PlexMetadata] = []) {
-        guard let name = promptName("New Playlist", initial: "Untitled Playlist"),
+        guard let name = promptName(String(localized: "New Playlist"), initial: String(localized: "Untitled Playlist")),
               let id = AppDatabase.shared.playlistID(named: name, kind: "manual") else { return }
         if !tracks.isEmpty { _ = AppDatabase.shared.append(tracks, toPlaylist: id) }
         reloadLocalPlaylists()
@@ -900,18 +900,18 @@ final class AppModel: ObservableObject {
     func backupNow(quiet: Bool = false) {
         do {
             if let url = try AppDatabase.shared.backupToNAS() {
-                backupMessage = "Backed up to \(url.lastPathComponent)"
+                backupMessage = String(localized: "Backed up to \(url.lastPathComponent)")
             } else if !quiet {
-                backupMessage = "NAS share not mounted — backup skipped."
+                backupMessage = String(localized: "NAS share not mounted — backup skipped.")
             }
         } catch {
-            backupMessage = "Backup failed: \(error.localizedDescription)"
+            backupMessage = String(localized: "Backup failed: \(error.localizedDescription)")
         }
     }
 
     func promptRestore() {
         let panel = NSOpenPanel()
-        panel.message = "Choose a Spectra backup to restore (replaces ratings, history, playlists)"
+        panel.message = String(localized: "Choose a Spectra backup to restore (replaces ratings, history, playlists)")
         panel.directoryURL = Storage.root.appendingPathComponent("Backup")
         panel.allowedContentTypes = []
         panel.allowsOtherFileTypes = true
@@ -919,24 +919,24 @@ final class AppModel: ObservableObject {
         do {
             _ = try AppDatabase.shared.backupToNAS()   // safety copy of the current state first
             try AppDatabase.shared.restore(from: url)
-            backupMessage = "Restored \(url.lastPathComponent)."
+            backupMessage = String(localized: "Restored \(url.lastPathComponent).")
         } catch {
-            backupMessage = "Restore failed: \(error.localizedDescription)"
+            backupMessage = String(localized: "Restore failed: \(error.localizedDescription)")
         }
     }
 
     // MARK: Prism import
 
     func runImport(prismDBPath: String) {
-        importMessage = "Importing…"
+        importMessage = String(localized: "Importing…")
         Task.detached {
             do {
                 let s = try Importer.importProm(from: prismDBPath)
                 await MainActor.run {
-                    self.importMessage = "Imported \(s.tracks) tracks, \(s.plays) plays, \(s.tags) tag links, \(s.similar) similar, \(s.playlists) playlist entries."
+                    self.importMessage = String(localized: "Imported \(s.tracks) tracks, \(s.plays) plays, \(s.tags) tag links, \(s.similar) similar, \(s.playlists) playlist entries.")
                 }
             } catch {
-                await MainActor.run { self.importMessage = "Import failed: \(error.localizedDescription)" }
+                await MainActor.run { self.importMessage = String(localized: "Import failed: \(error.localizedDescription)") }
             }
         }
     }

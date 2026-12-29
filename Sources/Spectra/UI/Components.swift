@@ -63,27 +63,27 @@ struct TrackMenu: View {
     let artist: String
 
     var body: some View {
-        Button("Play") { model.play([track], startAt: 0, albumTitle: albumTitle, artist: artist) }
-        Button(model.isLiked(track) ? "Unlove ♥" : "Love ♥") { model.toggleLike(track) }
-        Button("Play Next") { model.enqueue(track, albumTitle: albumTitle, artist: artist, playNext: true) }
-        Button("Add to Queue") { model.enqueue(track, albumTitle: albumTitle, artist: artist, playNext: false) }
+        Button(tr("Play")) { model.play([track], startAt: 0, albumTitle: albumTitle, artist: artist) }
+        Button(model.isLiked(track) ? tr("Unlove ♥") : tr("Love ♥")) { model.toggleLike(track) }
+        Button(tr("Play Next")) { model.enqueue(track, albumTitle: albumTitle, artist: artist, playNext: true) }
+        Button(tr("Add to Queue")) { model.enqueue(track, albumTitle: albumTitle, artist: artist, playNext: false) }
         Divider()
-        Menu("Rate") {
+        Menu(tr("Rate")) {
             ForEach(0...5, id: \.self) { n in
-                Button(n == 0 ? "No rating" : String(repeating: "★", count: n)) { model.rate(track, stars: n) }
+                Button(n == 0 ? tr("No rating") : String(repeating: "★", count: n)) { model.rate(track, stars: n) }
             }
         }
-        Menu("Add to Playlist") {
+        Menu(tr("Add to Playlist")) {
             ForEach(model.playlists) { pl in
                 Button(pl.title) { model.addToPlaylist(pl, tracks: [track]) }
             }
-            if model.playlists.isEmpty { Text("No playlists").disabled(true) }
+            if model.playlists.isEmpty { Text(tr("No playlists")).disabled(true) }
         }
         Divider()
         if DownloadManager.shared.isDownloaded(track.ratingKey) {
-            Button("Remove Download") { DownloadManager.shared.removeDownload(ratingKey: track.ratingKey) }
+            Button(tr("Remove Download")) { DownloadManager.shared.removeDownload(ratingKey: track.ratingKey) }
         } else {
-            Button("Download for Offline") { model.download(track) }
+            Button(tr("Download for Offline")) { model.download(track) }
         }
     }
 }
@@ -116,16 +116,16 @@ struct CollectionBadge: View {
         case .none: EmptyView()
         case .full:
             Image(systemName: "arrow.down.circle.fill").foregroundStyle(.secondary).font(.caption)
-                .help("Downloaded to the NAS")
+                .help(tr("Downloaded to the NAS"))
         case .partial(let d, let t):
             Image(systemName: "arrow.down.circle").foregroundStyle(.secondary).font(.caption)
-                .help("\(d) of \(t) tracks downloaded")
+                .help(tr("\(d) of \(t) tracks downloaded"))
         case .downloading(let d, let t):
             HStack(spacing: 3) {
                 ProgressView().controlSize(.mini)
                 Text("\(d)/\(t)").font(.caption2).foregroundStyle(.secondary).monospacedDigit()
             }
-            .help("Downloading to the NAS")
+            .help(tr("Downloading to the NAS"))
         }
     }
 }
@@ -153,7 +153,7 @@ struct HeartButton: View {
         .font(font)
         .buttonStyle(.borderless)
         .disabled(player.current == nil)
-        .help(liked ? "Unlove" : "Love — grows the Radio ♥ playlist")
+        .help(liked ? tr("Unlove") : tr("Love — grows the Radio ♥ playlist"))
     }
 }
 

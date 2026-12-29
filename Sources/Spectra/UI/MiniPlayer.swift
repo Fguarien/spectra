@@ -64,7 +64,7 @@ struct MiniPlayerView: View {
                             .buttonStyle(.borderless).font(.title3)
                     }
                     Spacer()
-                    Text(player.current?.title ?? "Not playing")
+                    Text(player.current?.title ?? tr("Not playing"))
                         .font(.headline).lineLimit(1)
                     Text(player.current?.artist ?? "").font(.caption).lineLimit(1).opacity(0.85)
                     HStack(spacing: 14) {

@@ -43,7 +43,7 @@ struct TrackListView: View {
             }
             .navigationTitle(album.title)
         } else {
-            Text("Select an album").foregroundStyle(.secondary)
+            Text(tr("Select an album")).foregroundStyle(.secondary)
         }
     }
 
@@ -56,12 +56,12 @@ struct TrackListView: View {
                 HStack {
                     Button {
                         playFrom(index: 0, album: album)
-                    } label: { Label("Play", systemImage: "play.fill") }
+                    } label: { Label(tr("Play"), systemImage: "play.fill") }
                     Button { model.downloadAll(tracks, collection: album) } label: {
-                        Label("Download", systemImage: "arrow.down.circle")
+                        Label(tr("Download"), systemImage: "arrow.down.circle")
                     }
                     .disabled(tracks.isEmpty)
-                    .help("Download the whole album to the NAS")
+                    .help(tr("Download the whole album to the NAS"))
                     CollectionBadge(trackKeys: tracks.map(\.ratingKey))
                 }
             }
