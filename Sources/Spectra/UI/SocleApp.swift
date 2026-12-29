@@ -65,11 +65,16 @@ enum SocleApp {
 
 /// Dock icon and menu bar item (socle §8). No `LSUIElement`: it would freeze the choice.
 @MainActor enum Presence {
+    /// Written once, at the first launch: a new user must not look like an old one at the second.
+    static func settleDock(_ d: UserDefaults, known: Bool) {
+        if d.object(forKey: SocleApp.dockKey) == nil { d.set(known, forKey: SocleApp.dockKey) }
+    }
+
     static func apply() {
         let d = UserDefaults.standard
         // Up to 2.2.0 Spectra was a Dock app: whoever already uses it keeps that icon.
         let known = d.object(forKey: "spectra.accounts.v1") != nil || d.object(forKey: "sidebar.pane") != nil
-        if known, d.object(forKey: SocleApp.dockKey) == nil { d.set(true, forKey: SocleApp.dockKey) }
+        settleDock(d, known: known)
         d.register(defaults: [SocleApp.menuBarKey: true, SocleApp.dockKey: false])
         if !d.bool(forKey: SocleApp.menuBarKey) && !d.bool(forKey: SocleApp.dockKey) { d.set(true, forKey: SocleApp.menuBarKey) }
         let policy: NSApplication.ActivationPolicy = d.bool(forKey: SocleApp.dockKey) ? .regular : .accessory

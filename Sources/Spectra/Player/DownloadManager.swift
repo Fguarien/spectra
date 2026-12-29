@@ -108,7 +108,7 @@ final class DownloadManager: ObservableObject {
         }
     }
 
-    /// The message shown while requests wait: cleared once they are all replayed.
+    /// The last "NAS not mounted" message: cleared once the waiting requests are replayed.
     private var parkedMessage: String?
 
     func park(_ m: PlexMetadata) {
@@ -169,7 +169,8 @@ final class DownloadManager: ObservableObject {
         guard let dest = Storage.trackFile(artist: m.artist, album: m.album, index: m.index,
                                            title: m.title, ext: m.ext) else {
             inFlight[m.ratingKey] = nil
-            lastError = String(localized: "NAS share not mounted — “\(m.title)” not downloaded.")
+            parkedMessage = String(localized: "NAS share not mounted — “\(m.title)” not downloaded.")
+            lastError = parkedMessage
             return
         }
         do {
