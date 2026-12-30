@@ -62,10 +62,10 @@ if [ -z "${SIGN_ID}" ] && [ -f "${SIGN_KC}" ]; then
   SIGN_ID="$(security find-identity -p codesigning "${SIGN_KC}" 2>/dev/null | awk '/Spectra Local Signing/ {print $2; exit}')"
   [ -n "${SIGN_ID}" ] && KC_ARGS=(--keychain "${SIGN_KC}")
 fi
-if [ -n "${SIGN_ID}" ] && codesign --force --deep ${KC_ARGS[@]+"${KC_ARGS[@]}"} --sign "${SIGN_ID}" "${APP}" >/dev/null 2>&1; then
+if [ -n "${SIGN_ID}" ] && codesign --force --deep ${KC_ARGS[@]+"${KC_ARGS[@]}"} --sign "${SIGN_ID}" "${APP}"; then
   echo "▸ codesigned (stable identity ${SIGN_ID})"
-elif [ -n "${SPECTRA_SIGN_ID:-}" ]; then
-  echo "✗ signing with « ${SPECTRA_SIGN_ID} » failed" >&2; exit 5
+elif [ -n "${SIGN_ID}" ]; then
+  echo "✗ signing with « ${SIGN_ID} » failed" >&2; exit 5
 else
   echo "▸ ad-hoc codesign — the Keychain will ask again after each build"
   codesign --force --deep --sign - "${APP}" >/dev/null 2>&1 || echo "  (codesign skipped)"

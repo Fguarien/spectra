@@ -148,8 +148,14 @@ final class RadioBuilder: ObservableObject {
         req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try? JSONSerialization.data(withJSONObject: body)
-        guard let (data, resp) = try? await URLSession.shared.data(for: req),
-              (resp as? HTTPURLResponse)?.statusCode == 200,
+        let data: Data
+        do {
+            let (body, resp) = try await URLSession.shared.data(for: req)
+            let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            guard status == 200 else { Journal.add("radio model: HTTP \(status)"); return nil }
+            data = body
+        } catch { Journal.add("radio model: error \((error as NSError).code)"); return nil }
+        guard
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let content = ((json["choices"] as? [[String: Any]])?.first?["message"] as? [String: Any])?["content"] as? String
         else { return nil }
