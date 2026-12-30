@@ -60,7 +60,8 @@ final class PlexClient {
     /// Direct local connection first, then direct remote, then relay.
     static func ordered(_ connections: [PlexConnection]) -> [PlexConnection] {
         func rank(_ c: PlexConnection) -> Int { c.relay ? 2 : (c.local ? 0 : 1) }
-        return connections.sorted { rank($0) < rank($1) }
+        // Encrypted addresses only, on the home network too (house rule § 13).
+        return connections.filter { $0.uri.lowercased().hasPrefix("https://") }.sorted { rank($0) < rank($1) }
     }
 
     #if os(iOS)

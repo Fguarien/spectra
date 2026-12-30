@@ -24,10 +24,10 @@ struct PlexSignInTests {
 
     @Test func localBeforeRemoteBeforeRelay() {
         func link(_ uri: String, local: Bool, relay: Bool) -> PlexConnection {
-            PlexConnection(uri: uri, address: uri, port: 32400, local: local, relay: relay)
+            PlexConnection(uri: uri.contains("://") ? uri : "https://" + uri, address: uri, port: 32400, local: local, relay: relay)
         }
         let order = PlexClient.ordered([link("relay", local: false, relay: true), link("remote", local: false, relay: false),
-                                        link("home", local: true, relay: false)])
-        #expect(order.map(\.uri) == ["home", "remote", "relay"])
+                                        link("http://10.0.0.4", local: true, relay: false), link("home", local: true, relay: false)])
+        #expect(order.map(\.address) == ["home", "remote", "relay"], "an unencrypted address is never tried, even at home")
     }
 }

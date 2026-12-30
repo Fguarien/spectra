@@ -6272,6 +6272,34 @@
           }
         }
       }
+    },
+    "Address refused: https is required, at home too.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse refusée : il faut https, à la maison aussi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres geweigerd: https is vereist, ook thuis."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse abgelehnt: https ist nötig, auch zu Hause."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección rechazada: se necesita https, también en casa."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -308,3 +308,4 @@
 "Standard" = "Standard";
 "Large" = "Groß";
 "À autoriser dans Réglages Système, Général, Ouverture." = "Erlauben Sie dies in den Systemeinstellungen unter Allgemein, Anmeldeobjekte.";
+"Address refused: https is required, at home too." = "Adresse abgelehnt: https ist nötig, auch zu Hause.";
