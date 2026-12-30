@@ -129,6 +129,7 @@ struct HelpView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(entry.name).font(.headline)
                             Text(entry.text).foregroundStyle(.secondary).textSelection(.enabled)
+                                .fixedSize(horizontal: false, vertical: true) // List cut the last line of some texts
                         }
                     }
                 } header: {

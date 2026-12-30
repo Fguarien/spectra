@@ -64,6 +64,8 @@ if [ -z "${SIGN_ID}" ] && [ -f "${SIGN_KC}" ]; then
 fi
 if [ -n "${SIGN_ID}" ] && codesign --force --deep ${KC_ARGS[@]+"${KC_ARGS[@]}"} --sign "${SIGN_ID}" "${APP}" >/dev/null 2>&1; then
   echo "▸ codesigned (stable identity ${SIGN_ID})"
+elif [ -n "${SPECTRA_SIGN_ID:-}" ]; then
+  echo "✗ signing with « ${SPECTRA_SIGN_ID} » failed" >&2; exit 5
 else
   echo "▸ ad-hoc codesign — the Keychain will ask again after each build"
   codesign --force --deep --sign - "${APP}" >/dev/null 2>&1 || echo "  (codesign skipped)"
