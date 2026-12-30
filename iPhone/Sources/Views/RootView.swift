@@ -70,9 +70,9 @@ struct MainView: View {
         .modifier(MiniPlayerAccessory(visible: player.current != nil))
         .fullScreenCover(isPresented: $screen.showingPlayer) { NowPlayingView() }
         .sheet(item: $screen.adding) { AddToPlaylistView(request: $0) }
-        .confirmationDialog("Remove this download?", isPresented: Binding(
+        .alert("Remove this download?", isPresented: Binding(
             get: { screen.removing != nil }, set: { if !$0 { screen.removing = nil } }),
-            titleVisibility: .visible, presenting: screen.removing) { track in
+            presenting: screen.removing) { track in
             Button("Remove download", role: .destructive) {
                 DownloadManager.shared.removeDownload(ratingKey: track.ratingKey)
             }

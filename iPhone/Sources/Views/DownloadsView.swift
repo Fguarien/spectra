@@ -73,9 +73,9 @@ struct DownloadsView: View {
                     }
             }
         }
-        .confirmationDialog("Remove this download?", isPresented: Binding(
+        .alert("Remove this download?", isPresented: Binding(
             get: { doomed != nil }, set: { if !$0 { doomed = nil } }),
-            titleVisibility: .visible, presenting: doomed) { r in
+            presenting: doomed) { r in
             Button("Remove download", role: .destructive) {
                 if let key = r.ratingKey { downloads.removeDownload(ratingKey: key) }
             }
