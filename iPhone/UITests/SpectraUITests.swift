@@ -51,7 +51,7 @@ final class SpectraUITests: XCTestCase {
     private func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
 
     private var elapsed: Int {
-        let parts = app.staticTexts["elapsed"].label.split(separator: ":").compactMap { Int($0) }
+        let parts = wait(app.staticTexts["elapsed"]).label.split(separator: ":").compactMap { Int($0) }
         return parts.reduce(0) { $0 * 60 + $1 }
     }
 
