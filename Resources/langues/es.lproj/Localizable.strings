@@ -308,3 +308,6 @@
 "Standard" = "Estándar";
 "Large" = "Grande";
 "À autoriser dans Réglages Système, Général, Ouverture." = "Autorícelo en Ajustes del Sistema, General, Ítems de inicio.";
+"Address refused: https is required, at home too." = "Dirección rechazada: se necesita https, también en casa.";
+"This Plex server offers no https address. In Plex, set Network › Secure connections to Preferred or Required." = "Este servidor Plex no ofrece ninguna dirección https. En Plex, ponga Red › Conexiones seguras en Preferidas o Requeridas.";
+" — model skipped, its address is not https" = " — modelo omitido, su dirección no es https";

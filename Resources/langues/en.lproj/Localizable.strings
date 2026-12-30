@@ -308,3 +308,6 @@
 "Standard" = "Standard";
 "Large" = "Large";
 "À autoriser dans Réglages Système, Général, Ouverture." = "Allow it in System Settings, General, Login Items.";
+"Address refused: https is required, at home too." = "Address refused: https is required, at home too.";
+"This Plex server offers no https address. In Plex, set Network › Secure connections to Preferred or Required." = "This Plex server offers no https address. In Plex, set Network › Secure connections to Preferred or Required.";
+" — model skipped, its address is not https" = " — model skipped, its address is not https";

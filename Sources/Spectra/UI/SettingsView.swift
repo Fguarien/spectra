@@ -54,7 +54,10 @@ struct RadioSettings: View {
                 }
                 .pickerStyle(.segmented)
                 TextField(tr("LLM endpoint (optional)"), text: $radio.llmEndpoint,
-                          prompt: Text("http://localhost:4000/v1/chat/completions"))
+                          prompt: Text("https://llm.example.com/v1/chat/completions"))
+                if radio.endpointIsPlain {
+                    Text(tr("Address refused: https is required, at home too.")).font(.caption).foregroundStyle(.red)
+                }
                 TextField(tr("Model"), text: $radio.llmModel, prompt: Text(tr("e.g. llama3.2")))
                 Text(tr("Loving a track (♥) creates the playlist “Radio ♥ — <title>”: the loved track, then similar ones from Last.fm, optionally curated by a model behind any OpenAI-compatible endpoint, and found in your sources (Local, Plex, YouTube Music)."))
                     .font(.caption).foregroundStyle(.secondary)

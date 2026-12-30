@@ -12,8 +12,8 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.3.1"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "2.3.2"
+    CURRENT_PROJECT_VERSION: "3"
     DEVELOPMENT_TEAM: B9JCSZ353P
     CODE_SIGN_STYLE: Automatic
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -55,9 +55,6 @@ targets:
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSFaceIDUsageDescription: Unlock Spectra and its Plex account.
         NSLocalNetworkUsageDescription: Spectra connects to your Plex server on your local network.
-        # Local addresses only (no global exception): a server reached by IP at home.
-        NSAppTransportSecurity:
-          NSAllowsLocalNetworking: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: eu.savethemall.spectra.ios

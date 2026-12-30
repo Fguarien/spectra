@@ -123,6 +123,9 @@ struct RadioSettings: View {
             }
             Section {
                 TextField("Endpoint URL", text: $radio.llmEndpoint).keyboardType(.URL)
+                if radio.endpointIsPlain {
+                    Text("Address refused: https is required, at home too.").font(.footnote).foregroundStyle(.red)
+                }
                 TextField("Model", text: $radio.llmModel)
                 if radio.hasKey {
                     Button("Remove the key", role: .destructive) { removing = true }
