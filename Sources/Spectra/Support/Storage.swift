@@ -19,6 +19,9 @@ enum Storage {
 
     /// Mounted (for a /Volumes path) and writable.
     static var isAvailable: Bool {
+        // Mac only: there is no /Volumes on iOS, where `statfs` would also have to be declared
+        // to Apple as a disk space API.
+        #if os(macOS)
         let comps = root.standardizedFileURL.pathComponents   // ["/", "Volumes", "music", "Spectra"]
         if comps.count >= 3, comps[1] == "Volumes" {
             let mountPoint = "/Volumes/\(comps[2])"
@@ -29,6 +32,7 @@ enum Storage {
             }
             guard mountedOn == mountPoint else { return false }   // a local folder, not the share
         }
+        #endif
         try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         return FileManager.default.isWritableFile(atPath: root.path)
     }

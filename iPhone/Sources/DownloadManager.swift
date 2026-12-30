@@ -254,12 +254,14 @@ extension DownloadManager: URLSessionDownloadDelegate {
                 failure = error.localizedDescription
             }
         }
+        if failure != nil { Journal.add("download: failed, HTTP \(status)") }
         let message = failure
         Task { @MainActor in self.finished(job, error: message) }
     }
 
     nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
         guard let error, let job = Self.job(task), (error as? URLError)?.code != .cancelled else { return }
+        Journal.add("download: error \((error as NSError).code)")
         let message = error.localizedDescription
         Task { @MainActor in self.finished(job, error: message) }
     }

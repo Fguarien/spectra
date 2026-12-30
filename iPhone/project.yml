@@ -12,7 +12,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.2.0"
+    MARKETING_VERSION: "2.3.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: B9JCSZ353P
     CODE_SIGN_STYLE: Automatic
@@ -45,6 +45,7 @@ targets:
       path: Resources/Info.plist
       properties:
         CFBundleDisplayName: Spectra
+        CFBundleLocalizations: [en, fr, nl, de, es]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}

@@ -128,15 +128,15 @@ struct LocalPlaylistView: View {
             Button("Rename") { if let playlist { model.renameLocalPlaylist(playlist, to: name) } }
             Button("Cancel", role: .cancel) {}
         }
-        .confirmationDialog("Delete this playlist?", isPresented: $deleting, titleVisibility: .visible) {
+        .alert("Delete this playlist?", isPresented: $deleting) {
             Button("Delete playlist", role: .destructive) {
                 if let playlist { model.deleteLocalPlaylist(playlist) }
                 dismiss()
             }
         }
-        .confirmationDialog("Remove from playlist?", isPresented: Binding(
+        .alert("Remove from playlist?", isPresented: Binding(
             get: { doomed != nil }, set: { if !$0 { doomed = nil } }),
-            titleVisibility: .visible, presenting: doomed) { track in
+            presenting: doomed) { track in
             Button("Remove from playlist", role: .destructive) {
                 if let playlist { model.removeFromLocalPlaylist(playlist, track) }
                 tracks.removeAll { $0 == track }
@@ -171,8 +171,7 @@ struct ServerPlaylistView: View {
                 }
             } label: { Label("Playlist actions", systemImage: "ellipsis.circle") }
         }
-        .confirmationDialog("Delete this playlist from your Plex server?", isPresented: $deleting,
-                            titleVisibility: .visible) {
+        .alert("Delete this playlist from your Plex server?", isPresented: $deleting) {
             Button("Delete on the server", role: .destructive) {
                 model.deletePlaylist(playlist)
                 dismiss()

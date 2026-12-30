@@ -8,6 +8,24 @@
             "state": "translated",
             "value": "— seulement %lld sur %lld trouvés"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " — slechts %lld van %lld gevonden"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " — nur %lld von %lld gefunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " — solo %lld de %lld encontradas"
+          }
         }
       }
     },
@@ -17,6 +35,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "« %@ » reste sur votre serveur."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘%@’ blijft op uw server."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ bleibt auf Ihrem Server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» permanece en su servidor."
           }
         }
       }
@@ -28,12 +64,48 @@
             "state": "translated",
             "value": "« %@ » : %lld titre(s)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘%@’: %lld nummer(s)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“: %lld Titel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@»: %lld canción(es)"
+          }
         }
       }
     },
     "%lld": {
       "localizations": {
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld"
@@ -48,6 +120,24 @@
             "state": "translated",
             "value": "%lld sur 5"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld van 5"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von 5"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de 5"
+          }
         }
       }
     },
@@ -57,6 +147,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un morceau favori crée une radio de titres similaires quand une clé d’API Last.fm est renseignée."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een favoriet nummer maakt een radio van vergelijkbare nummers als er een Last.fm-API-sleutel is ingesteld."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Lieblingstitel erzeugt ein Radio aus ähnlichen Titeln, wenn ein Last.fm-API-Schlüssel hinterlegt ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una canción favorita crea una radio de temas similares si hay una clave API de Last.fm."
           }
         }
       }
@@ -68,6 +176,24 @@
             "state": "translated",
             "value": "Couleur d’accent"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accentkleur"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akzentfarbe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color de acento"
+          }
         }
       }
     },
@@ -77,6 +203,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comptes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accounts"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accounts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuentas"
           }
         }
       }
@@ -88,6 +232,24 @@
             "state": "translated",
             "value": "Ajouter un compte Plex"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plex-account toevoegen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plex-Account hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir cuenta de Plex"
+          }
         }
       }
     },
@@ -97,6 +259,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter à une liste"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aan afspeellijst toevoegen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zur Playlist hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a una lista"
           }
         }
       }
@@ -108,6 +288,24 @@
             "state": "translated",
             "value": "Ajouter à une liste…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aan afspeellijst toevoegen…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zur Playlist hinzufügen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a una lista…"
+          }
         }
       }
     },
@@ -118,12 +316,48 @@
             "state": "translated",
             "value": "Ajouter à la file"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aan wachtrij toevoegen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zur Warteschlange hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a la cola"
+          }
         }
       }
     },
     "AirPlay": {
       "localizations": {
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPlay"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "AirPlay"
@@ -138,6 +372,24 @@
             "state": "translated",
             "value": "Albums"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbumes"
+          }
         }
       }
     },
@@ -147,6 +399,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Albums : %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums: %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alben: %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbumes: %lld"
           }
         }
       }
@@ -158,6 +428,24 @@
             "state": "translated",
             "value": "Scrobbler aussi les morceaux Plex"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ook Plex-nummers scrobbelen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch Plex-Titel scrobbeln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar también las canciones de Plex"
+          }
         }
       }
     },
@@ -167,6 +455,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toute adresse chat-completions compatible OpenAI, en HTTPS. Sans elle, les radios suivent l’ordre de Last.fm."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elk OpenAI-compatibel chat-completions-adres via HTTPS. Zonder dit volgen radio's de volgorde van Last.fm."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede OpenAI-kompatible Chat-Completions-Adresse über HTTPS. Ohne sie folgen Radios der Reihenfolge von Last.fm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cualquier dirección chat-completions compatible con OpenAI, por HTTPS. Sin ella, las radios siguen el orden de Last.fm."
           }
         }
       }
@@ -178,6 +484,24 @@
             "state": "translated",
             "value": "Clé d’API"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-sleutel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave API"
+          }
         }
       }
     },
@@ -187,6 +511,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apparence"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weergave"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erscheinungsbild"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apariencia"
           }
         }
       }
@@ -198,6 +540,24 @@
             "state": "translated",
             "value": "Autorisez Spectra sur la page Plex."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keur Spectra goed op de Plex-pagina."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestätigen Sie Spectra auf der Plex-Seite."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorice Spectra en la página de Plex."
+          }
         }
       }
     },
@@ -207,6 +567,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Artiste"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artiest"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpret"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artista"
           }
         }
       }
@@ -218,6 +596,24 @@
             "state": "translated",
             "value": "Artistes"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artiesten"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpreten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artistas"
+          }
         }
       }
     },
@@ -228,12 +624,48 @@
             "state": "translated",
             "value": "Artistes, albums, morceaux et listes."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artiesten, albums, nummers en afspeellijsten."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Künstler, Alben, Titel und Playlists."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artistas, álbumes, canciones y listas."
+          }
         }
       }
     },
     "Auto": {
       "localizations": {
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Auto"
@@ -248,6 +680,24 @@
             "state": "translated",
             "value": "Annuler"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
         }
       }
     },
@@ -257,6 +707,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Annuler le téléchargement"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download annuleren"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download abbrechen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar descarga"
           }
         }
       }
@@ -268,6 +736,24 @@
             "state": "translated",
             "value": "Effacer l’historique"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis wissen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar historial"
+          }
         }
       }
     },
@@ -277,6 +763,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Effacer l’historique d’écoute ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De luistergeschiedenis wissen?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hörverlauf löschen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Borrar el historial de escucha?"
           }
         }
       }
@@ -288,6 +792,24 @@
             "state": "translated",
             "value": "Fermer"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sluit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
         }
       }
     },
@@ -297,6 +819,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connecter Last.fm"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm koppelen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm verbinden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar Last.fm"
           }
         }
       }
@@ -308,6 +848,24 @@
             "state": "translated",
             "value": "Connecté comme"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aangemeld als"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angemeldet als"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado como"
+          }
         }
       }
     },
@@ -317,6 +875,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connexion à %@…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinden met %@…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung zu %@ …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectando con %@…"
           }
         }
       }
@@ -328,6 +904,24 @@
             "state": "translated",
             "value": "Connexion à %@ impossible : %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan niet verbinden met %@: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Verbindung zu %@: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo conectar con %@: %@"
+          }
         }
       }
     },
@@ -337,6 +931,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lecture de « %@ » impossible."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan ‘%@’ niet afspelen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ kann nicht abgespielt werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo reproducir «%@»."
           }
         }
       }
@@ -348,6 +960,24 @@
             "state": "translated",
             "value": "Créer"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak aan"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear"
+          }
         }
       }
     },
@@ -357,6 +987,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créez une clé sur last.fm/api. Elle est conservée dans le Trousseau."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak een sleutel aan op last.fm/api. Hij wordt in de sleutelhanger bewaard."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellen Sie einen Schlüssel auf last.fm/api. Er wird im Schlüsselbund gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cree una clave en last.fm/api. Se guarda en el llavero."
           }
         }
       }
@@ -368,6 +1016,24 @@
             "state": "translated",
             "value": "Créer et ajouter"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak aan en voeg toe"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellen und hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear y añadir"
+          }
         }
       }
     },
@@ -377,6 +1043,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sélection par un modèle (facultatif)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selectie door een model (optioneel)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswahl durch ein Modell (optional)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección por un modelo (opcional)"
           }
         }
       }
@@ -388,6 +1072,24 @@
             "state": "translated",
             "value": "Sombre"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donker"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dunkel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oscuro"
+          }
         }
       }
     },
@@ -397,6 +1099,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer du serveur"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder van de server"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Server löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar del servidor"
           }
         }
       }
@@ -408,6 +1128,24 @@
             "state": "translated",
             "value": "Supprimer du serveur…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder van de server…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Server löschen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar del servidor…"
+          }
         }
       }
     },
@@ -417,6 +1155,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer la liste"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder afspeellijst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar lista"
           }
         }
       }
@@ -428,6 +1184,24 @@
             "state": "translated",
             "value": "Supprimer la liste…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder afspeellijst…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist löschen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar lista…"
+          }
         }
       }
     },
@@ -437,6 +1211,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer cette liste de votre serveur Plex ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze afspeellijst van uw Plex-server verwijderen?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Playlist von Ihrem Plex-Server löschen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar esta lista de su servidor Plex?"
           }
         }
       }
@@ -448,6 +1240,24 @@
             "state": "translated",
             "value": "Supprimer cette liste ?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze afspeellijst verwijderen?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Playlist löschen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar esta lista?"
+          }
         }
       }
     },
@@ -457,6 +1267,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déconnecter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbreek verbinding"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectar"
           }
         }
       }
@@ -468,6 +1296,24 @@
             "state": "translated",
             "value": "Déconnecter Last.fm ?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm ontkoppelen?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm trennen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Desconectar Last.fm?"
+          }
         }
       }
     },
@@ -477,6 +1323,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déconnecter ou retirer la clé…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontkoppel of verwijder de sleutel…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trennen oder Schlüssel entfernen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectar o eliminar la clave…"
           }
         }
       }
@@ -488,6 +1352,24 @@
             "state": "translated",
             "value": "Télécharger"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar"
+          }
         }
       }
     },
@@ -497,6 +1379,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Téléchargez des albums ou des morceaux pour écouter sans connexion."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download albums of nummers om zonder verbinding te luisteren."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden Sie Alben oder Titel, um ohne Verbindung zu hören."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargue álbumes o canciones para escucharlos sin conexión."
           }
         }
       }
@@ -508,6 +1408,24 @@
             "state": "translated",
             "value": "Téléchargez des albums, des listes ou des morceaux. Les transferts continuent quand l’app est en arrière-plan. Les formats que l’iPhone ne lit pas sont téléchargés en MP3."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download albums, afspeellijsten of losse nummers. Overdrachten gaan door als de app op de achtergrond staat. Nummers in een formaat dat de iPhone niet leest, worden als MP3 gedownload."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden Sie Alben, Playlists oder einzelne Titel. Übertragungen laufen im Hintergrund weiter. Titel in einem Format, das das iPhone nicht lesen kann, werden als MP3 geladen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargue álbumes, listas o canciones. Las transferencias siguen con la app en segundo plano. Las canciones en un formato que el iPhone no lee se descargan en MP3."
+          }
         }
       }
     },
@@ -517,6 +1435,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout télécharger"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download alles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle laden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar todo"
           }
         }
       }
@@ -528,6 +1464,24 @@
             "state": "translated",
             "value": "Échec du téléchargement de « %@ » : %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaden van ‘%@’ mislukt: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden von „%@“ fehlgeschlagen: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error al descargar «%@»: %@"
+          }
         }
       }
     },
@@ -537,6 +1491,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Télécharger en données mobiles"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaden via mobiel netwerk"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über Mobilfunk laden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar con datos móviles"
           }
         }
       }
@@ -548,6 +1520,24 @@
             "state": "translated",
             "value": "Téléchargé"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedownload"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geladen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargado"
+          }
         }
       }
     },
@@ -557,6 +1547,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Téléchargement"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezig met downloaden"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geladen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargando"
           }
         }
       }
@@ -568,6 +1576,24 @@
             "state": "translated",
             "value": "Téléchargement %lld sur %lld"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld van %lld downloaden"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von %lld wird geladen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargando %lld de %lld"
+          }
         }
       }
     },
@@ -577,6 +1603,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Téléchargements"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargas"
           }
         }
       }
@@ -588,6 +1632,24 @@
             "state": "translated",
             "value": "fichier vide"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leeg bestand"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leere Datei"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "archivo vacío"
+          }
         }
       }
     },
@@ -597,6 +1659,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adresse du service"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endpoint-URL"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endpunkt-URL"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL del servicio"
           }
         }
       }
@@ -608,6 +1688,24 @@
             "state": "translated",
             "value": "Ajouter aux favoris"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoriet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorita"
+          }
         }
       }
     },
@@ -617,6 +1715,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajoutez un morceau aux favoris pour créer une radio de titres similaires. Il faut une clé d’API Last.fm (Réglages)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markeer een nummer als favoriet om een radio met vergelijkbare nummers te maken. Hiervoor is een Last.fm-API-sleutel nodig (Instellingen)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markieren Sie einen Titel als Favorit, um ein Radio aus ähnlichen Titeln zu erstellen. Dafür ist ein Last.fm-API-Schlüssel nötig (Einstellungen)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marque una canción como favorita para crear una radio de temas similares. Requiere una clave API de Last.fm (Ajustes)."
           }
         }
       }
@@ -628,6 +1744,24 @@
             "state": "translated",
             "value": "Morceaux favoris"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoriete nummers"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lieblingstitel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canciones favoritas"
+          }
         }
       }
     },
@@ -637,6 +1771,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Favoris et Radio ♥"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorieten en Radio ♥"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoriten und Radio ♥"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoritos y Radio ♥"
           }
         }
       }
@@ -648,6 +1800,24 @@
             "state": "translated",
             "value": "Filtrer"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrar"
+          }
         }
       }
     },
@@ -657,6 +1827,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Genres"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genres"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genres"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Géneros"
           }
         }
       }
@@ -668,6 +1856,24 @@
             "state": "translated",
             "value": "Aide"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda"
+          }
         }
       }
     },
@@ -677,6 +1883,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Historique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial"
           }
         }
       }
@@ -688,6 +1912,24 @@
             "state": "translated",
             "value": "En cours"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezig"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Arbeit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En curso"
+          }
         }
       }
     },
@@ -698,12 +1940,48 @@
             "state": "translated",
             "value": "Clé"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleutel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave"
+          }
         }
       }
     },
     "Last.fm": {
       "localizations": {
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Last.fm"
@@ -718,6 +1996,24 @@
             "state": "translated",
             "value": "L’autorisation Last.fm a expiré."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De goedkeuring door Last.fm is verlopen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bestätigung bei Last.fm ist abgelaufen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La aprobación de Last.fm ha caducado."
+          }
         }
       }
     },
@@ -727,6 +2023,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last.fm injoignable — %lld scrobble(s) en attente."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm onbereikbaar: %lld luisterbeurt(en) in de wachtrij."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm nicht erreichbar: %lld Wiedergabe(n) warten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm sin conexión: %lld escucha(s) en espera."
           }
         }
       }
@@ -738,6 +2052,24 @@
             "state": "translated",
             "value": "Le fichier Last.fm était invalide et a été supprimé."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het configuratiebestand van Last.fm was ongeldig en is verwijderd."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Konfigurationsdatei für Last.fm war ungültig und wurde entfernt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo de configuración de Last.fm no era válido y se ha eliminado."
+          }
         }
       }
     },
@@ -747,6 +2079,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Session Last.fm expirée — reconnectez-vous. (%@)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De Last.fm-sessie is verlopen, verbind opnieuw. (%@)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Last.fm-Sitzung ist abgelaufen, bitte neu verbinden. (%@)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sesión de Last.fm ha caducado, vuelva a conectar. (%@)"
           }
         }
       }
@@ -758,6 +2108,24 @@
             "state": "translated",
             "value": "Derniers albums"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwste albums"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neueste Alben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbumes recientes"
+          }
         }
       }
     },
@@ -767,6 +2135,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bibliothèque"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliotheek"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediathek"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biblioteca"
           }
         }
       }
@@ -778,6 +2164,24 @@
             "state": "translated",
             "value": "Clair"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licht"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hell"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claro"
+          }
         }
       }
     },
@@ -787,6 +2191,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "La connexion a échoué : %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppelen mislukt: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verknüpfung fehlgeschlagen: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error al vincular: %@"
           }
         }
       }
@@ -798,6 +2220,24 @@
             "state": "translated",
             "value": "Écoute"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luisteren"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hören"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escucha"
+          }
         }
       }
     },
@@ -807,6 +2247,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les dossiers locaux et YouTube Music n’existent que dans l’app Mac."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokale mappen en YouTube Music bestaan alleen in de Mac-app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokale Ordner und YouTube Music gibt es nur in der Mac-App."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las carpetas locales y YouTube Music solo existen en la app para Mac."
           }
         }
       }
@@ -818,6 +2276,24 @@
             "state": "translated",
             "value": "Modèle"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modell"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelo"
+          }
         }
       }
     },
@@ -827,6 +2303,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autres actions pour %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer acties voor %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Aktionen für %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más acciones para %@"
           }
         }
       }
@@ -838,6 +2332,24 @@
             "state": "translated",
             "value": "Nom"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
         }
       }
     },
@@ -847,6 +2359,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouvelle liste"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe afspeellijst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Playlist"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista nueva"
           }
         }
       }
@@ -858,6 +2388,24 @@
             "state": "translated",
             "value": "Suivant"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächster Titel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
+          }
         }
       }
     },
@@ -867,6 +2415,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun téléchargement"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen downloads"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Downloads"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin descargas"
           }
         }
       }
@@ -878,6 +2444,24 @@
             "state": "translated",
             "value": "Aucun genre"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen genres"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Genres"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin géneros"
+          }
         }
       }
     },
@@ -887,6 +2471,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun historique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen geschiedenis"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Verlauf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin historial"
           }
         }
       }
@@ -898,6 +2500,24 @@
             "state": "translated",
             "value": "Aucune clé d’API Last.fm."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen API-sleutel voor Last.fm."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein API-Schlüssel für Last.fm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay clave de API de Last.fm."
+          }
         }
       }
     },
@@ -907,6 +2527,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sans note"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen beoordeling"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Bewertung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin valoración"
           }
         }
       }
@@ -918,6 +2556,24 @@
             "state": "translated",
             "value": "Aucun morceau. Utilisez « Ajouter à une liste » sur un morceau."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen nummers. Gebruik ‘Aan afspeellijst toevoegen’ bij een nummer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Titel. Nutzen Sie bei einem Titel „Zur Playlist hinzufügen“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay canciones. Use «Añadir a una lista» en cualquier canción."
+          }
         }
       }
     },
@@ -927,6 +2583,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun identifiant enregistré pour %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen bewaarde inloggegevens voor %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine gesicherten Zugangsdaten für %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay credenciales guardadas para %@."
           }
         }
       }
@@ -938,6 +2612,24 @@
             "state": "translated",
             "value": "Absent sur iPhone"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet op de iPhone"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht auf dem iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible en iPhone"
+          }
         }
       }
     },
@@ -947,6 +2639,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rien après ce morceau."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niets na dit nummer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach diesem Titel kommt nichts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada después de esta canción."
           }
         }
       }
@@ -958,6 +2668,24 @@
             "state": "translated",
             "value": "Rien pour l’instant"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niets"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts da"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay nada"
+          }
         }
       }
     },
@@ -967,6 +2695,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune lecture"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er speelt niets"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Wiedergabe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada en reproducción"
           }
         }
       }
@@ -978,6 +2724,24 @@
             "state": "translated",
             "value": "En cours de lecture"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speelt nu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft gerade"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En reproducción"
+          }
         }
       }
     },
@@ -987,6 +2751,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "En cours : %@, %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speelt nu: %@, %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft gerade: %@, %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En reproducción: %@, %@"
           }
         }
       }
@@ -998,6 +2780,24 @@
             "state": "translated",
             "value": "Hors ligne"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin conexión"
+          }
         }
       }
     },
@@ -1007,6 +2807,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Code original, licence MIT."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Originele code, MIT-licentie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigener Code, MIT-Lizenz."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código original, licencia MIT."
           }
         }
       }
@@ -1018,6 +2836,24 @@
             "state": "translated",
             "value": "Pause"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauze"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa"
+          }
         }
       }
     },
@@ -1027,6 +2863,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lire"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speel af"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergeben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir"
           }
         }
       }
@@ -1038,6 +2892,24 @@
             "state": "translated",
             "value": "Lire ensuite"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speel hierna"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Nächstes spielen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir a continuación"
+          }
         }
       }
     },
@@ -1047,6 +2919,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lecture"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afspelen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducción"
           }
         }
       }
@@ -1058,6 +2948,24 @@
             "state": "translated",
             "value": "À suivre"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hierna"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Nächstes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A continuación"
+          }
         }
       }
     },
@@ -1067,6 +2975,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actions de la liste"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acties voor de afspeellijst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist-Aktionen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acciones de la lista"
           }
         }
       }
@@ -1078,6 +3004,24 @@
             "state": "translated",
             "value": "Listes"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afspeellijsten"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlists"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas"
+          }
         }
       }
     },
@@ -1087,6 +3031,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listes Plex"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plex-afspeellijsten"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plex-Playlists"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas de Plex"
           }
         }
       }
@@ -1098,6 +3060,24 @@
             "state": "translated",
             "value": "Position"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Positie"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posición"
+          }
         }
       }
     },
@@ -1107,6 +3087,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Précédent"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorige"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorheriger Titel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anterior"
           }
         }
       }
@@ -1118,12 +3116,48 @@
             "state": "translated",
             "value": "File d’attente"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachtrij"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warteschlange"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cola"
+          }
         }
       }
     },
     "Radio ♥": {
       "localizations": {
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Radio ♥"
@@ -1138,6 +3172,24 @@
             "state": "translated",
             "value": "Radio ♥ : recherche de %lld titres dans votre bibliothèque…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: %lld nummers zoeken in uw bronnen…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: %lld Titel werden in Ihren Quellen gesucht …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: buscando %lld canciones en sus fuentes…"
+          }
         }
       }
     },
@@ -1147,6 +3199,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Radio ♥ : recherche de titres proches de « %@ »…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: nummers zoeken zoals ‘%@’…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: Titel wie „%@“ werden gesucht …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: buscando canciones como «%@»…"
           }
         }
       }
@@ -1158,6 +3228,24 @@
             "state": "translated",
             "value": "Radio ♥ : Last.fm ne connaît rien de proche de « %@ »."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: Last.fm kent niets dat lijkt op ‘%@’."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: Last.fm kennt nichts Ähnliches zu „%@“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: Last.fm no conoce nada similar a «%@»."
+          }
         }
       }
     },
@@ -1167,6 +3255,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Radio ♥ : « %@ » n’a pas d’artiste."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: ‘%@’ heeft geen artiest."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: „%@“ hat keinen Interpreten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: «%@» no tiene artista."
           }
         }
       }
@@ -1178,6 +3284,24 @@
             "state": "translated",
             "value": "Radio ♥ : choix parmi %lld titres…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: de beste van %lld kiezen…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: Auswahl aus %lld Titeln …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio ♥: eligiendo entre %lld…"
+          }
         }
       }
     },
@@ -1187,6 +3311,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beoordeel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewerten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valorar"
           }
         }
       }
@@ -1198,6 +3340,24 @@
             "state": "translated",
             "value": "Note"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beoordeling"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewertung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valoración"
+          }
         }
       }
     },
@@ -1207,6 +3367,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouts récents"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent toegevoegd"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt hinzugefügt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido recientemente"
           }
         }
       }
@@ -1218,6 +3396,24 @@
             "state": "translated",
             "value": "Écoutés récemment"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent afgespeeld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt gespielt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchado recientemente"
+          }
         }
       }
     },
@@ -1227,6 +3423,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualiser la bibliothèque"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vernieuw bibliotheek"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediathek aktualisieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar biblioteca"
           }
         }
       }
@@ -1238,6 +3452,24 @@
             "state": "translated",
             "value": "Retirer"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
         }
       }
     },
@@ -1247,6 +3479,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout supprimer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder alles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar todo"
           }
         }
       }
@@ -1258,6 +3508,24 @@
             "state": "translated",
             "value": "Supprimer le téléchargement"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder download"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar descarga"
+          }
         }
       }
     },
@@ -1267,6 +3535,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer le téléchargement…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder download…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download entfernen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar descarga…"
           }
         }
       }
@@ -1278,6 +3564,24 @@
             "state": "translated",
             "value": "Supprimer tous les téléchargements ?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle downloads verwijderen?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Downloads entfernen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar todas las descargas?"
+          }
         }
       }
     },
@@ -1287,6 +3591,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer des favoris"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit favorieten verwijderen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Favoriten entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar de favoritos"
           }
         }
       }
@@ -1298,6 +3620,24 @@
             "state": "translated",
             "value": "Retirer de la liste"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit afspeellijst verwijderen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Playlist entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar de la lista"
+          }
         }
       }
     },
@@ -1307,6 +3647,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer de la liste ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit de afspeellijst verwijderen?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus der Playlist entfernen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quitar de la lista?"
           }
         }
       }
@@ -1318,6 +3676,24 @@
             "state": "translated",
             "value": "Retirer la clé d’API"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder de API-sleutel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar la clave API"
+          }
         }
       }
     },
@@ -1327,6 +3703,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer le téléchargement de cet album ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De download van dit album verwijderen?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den Download dieses Albums entfernen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar la descarga de este álbum?"
           }
         }
       }
@@ -1338,6 +3732,24 @@
             "state": "translated",
             "value": "Retirer la clé"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder de sleutel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar la clave"
+          }
         }
       }
     },
@@ -1347,6 +3759,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer la clé ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De sleutel verwijderen?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den Schlüssel entfernen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar la clave?"
           }
         }
       }
@@ -1358,6 +3788,24 @@
             "state": "translated",
             "value": "Supprimer ce téléchargement ?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze download verwijderen?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Download entfernen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar esta descarga?"
+          }
         }
       }
     },
@@ -1367,6 +3815,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer un téléchargement libère de la place ; le morceau reste sur votre serveur."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een download verwijderen maakt ruimte vrij; het nummer blijft op uw server."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Entfernen eines Downloads gibt Speicher frei; der Titel bleibt auf Ihrem Server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al eliminar una descarga se libera espacio; la canción sigue en su servidor."
           }
         }
       }
@@ -1378,6 +3844,24 @@
             "state": "translated",
             "value": "Renommer"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzig naam"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umbenennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renombrar"
+          }
         }
       }
     },
@@ -1387,6 +3871,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Renommer…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzig naam…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umbenennen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renombrar…"
           }
         }
       }
@@ -1398,6 +3900,24 @@
             "state": "translated",
             "value": "Renommer la liste"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam van afspeellijst wijzigen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist umbenennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renombrar lista"
+          }
         }
       }
     },
@@ -1407,6 +3927,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout répéter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhaal alles"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle wiederholen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir todo"
           }
         }
       }
@@ -1418,6 +3956,24 @@
             "state": "translated",
             "value": "Répétition désactivée"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhalen uit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholen aus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin repetición"
+          }
         }
       }
     },
@@ -1427,6 +3983,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Répéter le morceau"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhaal nummer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel wiederholen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir una"
           }
         }
       }
@@ -1438,6 +4012,24 @@
             "state": "translated",
             "value": "Exiger Face ID au lancement"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID vereisen bij het openen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID beim Öffnen verlangen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedir Face ID al abrir"
+          }
         }
       }
     },
@@ -1447,6 +4039,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
           }
         }
       }
@@ -1458,6 +4068,24 @@
             "state": "translated",
             "value": "Enregistrer la clé"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar de sleutel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar la clave"
+          }
         }
       }
     },
@@ -1467,6 +4095,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scrobbler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrobbelen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrobbeln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar escuchas"
           }
         }
       }
@@ -1478,6 +4124,24 @@
             "state": "translated",
             "value": "Rechercher"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar"
+          }
         }
       }
     },
@@ -1487,6 +4151,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chercher dans votre musique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek in uw muziek"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Musik durchsuchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busque en su música"
           }
         }
       }
@@ -1498,6 +4180,24 @@
             "state": "translated",
             "value": "Réglages"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instellingen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
+          }
         }
       }
     },
@@ -1507,6 +4207,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Secret partagé"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedeeld geheim"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemeinsamer Schlüssel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secreto compartido"
           }
         }
       }
@@ -1518,6 +4236,24 @@
             "state": "translated",
             "value": "Aléatoire"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuffle"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zufällig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aleatorio"
+          }
         }
       }
     },
@@ -1527,6 +4263,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout en aléatoire"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles in willekeurige volgorde"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle zufällig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo aleatorio"
           }
         }
       }
@@ -1538,6 +4292,24 @@
             "state": "translated",
             "value": "Se connecter avec Plex"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meld aan met Plex"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Plex anmelden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Plex"
+          }
         }
       }
     },
@@ -1547,6 +4319,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se déconnecter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log uit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abmelden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar sesión"
           }
         }
       }
@@ -1558,6 +4348,24 @@
             "state": "translated",
             "value": "Se déconnecter de ce compte ?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bij deze account afmelden?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von diesem Account abmelden?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cerrar la sesión de esta cuenta?"
+          }
         }
       }
     },
@@ -1567,6 +4375,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Artistes similaires"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergelijkbare artiesten"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ähnliche Künstler"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artistas similares"
           }
         }
       }
@@ -1578,6 +4404,24 @@
             "state": "translated",
             "value": "Morceaux"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nummers"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canciones"
+          }
         }
       }
     },
@@ -1587,6 +4431,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Morceaux par radio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nummers per radio"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel pro Radio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canciones por radio"
           }
         }
       }
@@ -1598,6 +4460,24 @@
             "state": "translated",
             "value": "Morceaux : %lld — %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nummers: %lld — %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel: %lld — %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canciones: %lld — %@"
+          }
         }
       }
     },
@@ -1608,12 +4488,48 @@
             "state": "translated",
             "value": "Trier par"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorteer op"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortieren nach"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar por"
+          }
         }
       }
     },
     "Spectra": {
       "localizations": {
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Spectra"
@@ -1628,6 +4544,24 @@
             "state": "translated",
             "value": "Spectra est verrouillé"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra is vergrendeld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra ist gesperrt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra está bloqueado"
+          }
         }
       }
     },
@@ -1637,6 +4571,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spectra ne voit jamais votre mot de passe : la connexion se fait sur plex.tv. Le jeton d’accès reste dans le Trousseau de cet appareil."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra ziet uw wachtwoord nooit: u meldt zich aan op plex.tv. Het toegangstoken blijft in de sleutelhanger van dit apparaat."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra sieht Ihr Passwort nie: Sie melden sich auf plex.tv an. Das Zugriffstoken bleibt im Schlüsselbund dieses Geräts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra nunca ve su contraseña: inicia sesión en plex.tv. El token de acceso permanece en el llavero de este dispositivo."
           }
         }
       }
@@ -1648,6 +4600,24 @@
             "state": "translated",
             "value": "Listes Spectra"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra-afspeellijsten"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra-Playlists"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas de Spectra"
+          }
         }
       }
     },
@@ -1657,6 +4627,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Touchez un morceau pour le lire. Balayez vers la droite pour le lire ensuite. La barre au-dessus des onglets ouvre le lecteur ; son bouton liste montre la suite, que vous pouvez réordonner ou raccourcir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op een nummer om het af te spelen. Veeg naar rechts om het hierna te spelen. De balk boven de tabbladen opent de speler; de lijstknop toont wat volgt, dat u kunt herschikken of inkorten."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf einen Titel, um ihn zu spielen. Nach rechts streichen, um ihn als Nächstes zu spielen. Die Leiste über den Tabs öffnet den Player; die Listentaste zeigt, was folgt, zum Umsortieren oder Kürzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque una canción para reproducirla. Deslice a la derecha para reproducirla a continuación. La barra sobre las pestañas abre el reproductor; su botón de lista muestra lo que sigue, que puede reordenar o recortar."
           }
         }
       }
@@ -1668,6 +4656,24 @@
             "state": "translated",
             "value": "Le jeton d’accès et la copie locale de sa bibliothèque sont effacés. Les téléchargements restent sur cet appareil."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het toegangstoken en de lokale kopie van de bibliotheek worden gewist. Downloads blijven op dit apparaat."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Zugriffstoken und die lokale Kopie der Mediathek werden gelöscht. Downloads bleiben auf diesem Gerät."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se borran el token de acceso y la copia local de la biblioteca. Las descargas permanecen en este dispositivo."
+          }
         }
       }
     },
@@ -1677,6 +4683,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "La bibliothèque apparaît dès que votre serveur a répondu."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De bibliotheek verschijnt zodra uw server antwoordt."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Mediathek erscheint, sobald Ihr Server geantwortet hat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La biblioteca aparece en cuanto su servidor responda."
           }
         }
       }
@@ -1688,6 +4712,24 @@
             "state": "translated",
             "value": "La bibliothèque est copiée sur cet appareil et mise à jour en arrière-plan : elle reste consultable sans connexion. Tirez vers le bas pour l’actualiser."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De bibliotheek wordt naar dit apparaat gekopieerd en op de achtergrond bijgewerkt: ze blijft zonder verbinding te bekijken. Trek omlaag om nu bij te werken."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Mediathek wird auf dieses Gerät kopiert und im Hintergrund aktualisiert: Sie bleibt ohne Verbindung durchsuchbar. Zum Aktualisieren nach unten ziehen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La biblioteca se copia en este dispositivo y se actualiza en segundo plano: puede consultarse sin conexión. Deslice hacia abajo para actualizarla ahora."
+          }
         }
       }
     },
@@ -1697,6 +4739,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thème"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thema"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erscheinungsbild"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
           }
         }
       }
@@ -1708,6 +4768,24 @@
             "state": "translated",
             "value": "Titre"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título"
+          }
         }
       }
     },
@@ -1717,6 +4795,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réessayer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probeer opnieuw"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
           }
         }
       }
@@ -1728,6 +4824,24 @@
             "state": "translated",
             "value": "Déverrouiller"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontgrendel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear"
+          }
         }
       }
     },
@@ -1737,6 +4851,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déverrouiller Spectra"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontgrendel Spectra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra entsperren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear Spectra"
           }
         }
       }
@@ -1748,15 +4880,23 @@
             "state": "translated",
             "value": "Mise à jour de la bibliothèque…"
           }
-        }
-      }
-    },
-    "Version": {
-      "localizations": {
-        "fr": {
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Version"
+            "value": "Bibliotheek wordt bijgewerkt…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediathek wird aktualisiert …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizando la biblioteca…"
           }
         }
       }
@@ -1768,6 +4908,24 @@
             "state": "translated",
             "value": "En attente de l’autorisation dans le navigateur…"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachten op goedkeuring in de browser…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten auf die Bestätigung im Browser …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando la aprobación en el navegador…"
+          }
         }
       }
     },
@@ -1777,6 +4935,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "En attente d’envoi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wacht op verzending"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf Übertragung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendientes de envío"
           }
         }
       }
@@ -1788,6 +4964,24 @@
             "state": "translated",
             "value": "Année"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahr"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Año"
+          }
         }
       }
     },
@@ -1797,6 +4991,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre musique Plex, partout et hors ligne."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uw Plex-muziek, onderweg en offline."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Plex-Musik, unterwegs und offline."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su música de Plex, en cualquier lugar y sin conexión."
           }
         }
       }
@@ -1808,6 +5020,24 @@
             "state": "translated",
             "value": "Votre serveur n’indique aucun genre pour ces albums."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uw server geeft geen genre voor deze albums."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihr Server nennt für diese Alben kein Genre."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su servidor no indica ningún género para estos álbumes."
+          }
         }
       }
     },
@@ -1817,6 +5047,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Musique"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muziek"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Música"
           }
         }
       }
@@ -1828,6 +5076,24 @@
             "state": "translated",
             "value": "Indigo"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indigo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indigo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Índigo"
+          }
         }
       }
     },
@@ -1837,6 +5103,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turquoise"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groenblauw"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blaugrün"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verde azulado"
           }
         }
       }
@@ -1848,6 +5132,24 @@
             "state": "translated",
             "value": "Rose"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roze"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rosa"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rosa"
+          }
         }
       }
     },
@@ -1857,6 +5159,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Orange"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oranje"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orange"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naranja"
           }
         }
       }
@@ -1868,6 +5188,24 @@
             "state": "translated",
             "value": "Vert"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grün"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verde"
+          }
         }
       }
     },
@@ -1877,6 +5215,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rouge"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rood"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rojo"
           }
         }
       }
@@ -1888,6 +5244,24 @@
             "state": "translated",
             "value": "Violet"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paars"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Violett"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morado"
+          }
         }
       }
     },
@@ -1898,6 +5272,24 @@
             "state": "translated",
             "value": "Bleu"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blauw"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blau"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azul"
+          }
         }
       }
     },
@@ -1907,6 +5299,976 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non connecté à votre serveur."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet verbonden met uw server."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht mit Ihrem Server verbunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin conexión con su servidor."
+          }
+        }
+      }
+    },
+    "%@ Help": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aide %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Help"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-Hilfe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda de %@"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de"
+          }
+        }
+      }
+    },
+    "Ask for Face ID when Spectra opens, and allow or refuse downloads over cellular data.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander Face ID à l’ouverture de Spectra, et autoriser ou non le téléchargement en données mobiles."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID vragen bij het openen van Spectra, en downloaden via mobiele data toestaan of weigeren."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID beim Öffnen von Spectra verlangen und Downloads über Mobilfunk erlauben oder verbieten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedir Face ID al abrir Spectra y permitir o no las descargas con datos móviles."
+          }
+        }
+      }
+    },
+    "Connecting…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinden…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung wird hergestellt …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectando…"
+          }
+        }
+      }
+    },
+    "Export Log…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter le journal…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logboek exporteren…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protokoll exportieren …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar registro…"
+          }
+        }
+      }
+    },
+    "Face ID and cellular data": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID et données mobiles"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID en mobiele data"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID und Mobilfunk"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID y datos móviles"
+          }
+        }
+      }
+    },
+    "French, English, Dutch, German or Spanish: iOS keeps the choice in its Settings, under Spectra.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Français, anglais, néerlandais, allemand ou espagnol : iOS garde le choix dans ses Réglages, à la rubrique Spectra."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frans, Engels, Nederlands, Duits of Spaans: iOS bewaart de keuze in Instellingen, onder Spectra."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Französisch, Englisch, Niederländisch, Deutsch oder Spanisch: iOS speichert die Wahl in den Einstellungen unter Spectra."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Francés, inglés, neerlandés, alemán o español: iOS guarda la elección en Ajustes, en Spectra."
+          }
+        }
+      }
+    },
+    "If Something Goes Wrong": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En cas de problème"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bij problemen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei Problemen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En caso de problema"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
+          }
+        }
+      }
+    },
+    "Last.fm and Radio ♥": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm et Radio ♥"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm en Radio ♥"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm und Radio ♥"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last.fm y Radio ♥"
+          }
+        }
+      }
+    },
+    "Local Files": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers locaux"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokale bestanden"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokale Dateien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos locales"
+          }
+        }
+      }
+    },
+    "Log": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logboek"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protokoll"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro"
+          }
+        }
+      }
+    },
+    "Nothing found for “%@”.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien trouvé pour « %@ »."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niets gevonden voor ‘%@’."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts gefunden für „%@“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada encontrado para «%@»."
+          }
+        }
+      }
+    },
+    "On this device": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur cet appareil"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op dit apparaat"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf diesem Gerät"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En este dispositivo"
+          }
+        }
+      }
+    },
+    "Player and queue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecteur et file"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speler en wachtrij"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Player und Warteschlange"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproductor y cola"
+          }
+        }
+      }
+    },
+    "Plex and Last.fm tokens are in the Keychain. The copy of your library, your playlists, history and downloads stay on this device.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les jetons Plex et Last.fm sont dans le Trousseau. La copie de votre bibliothèque, vos listes, l’historique et les téléchargements restent sur cet appareil."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plex- en Last.fm-tokens staan in de sleutelhanger. De kopie van uw bibliotheek, uw afspeellijsten, geschiedenis en downloads blijven op dit apparaat."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plex- und Last.fm-Token liegen im Schlüsselbund. Die Kopie Ihrer Mediathek, Ihre Playlists, Verlauf und Downloads bleiben auf diesem Gerät."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los tokens de Plex y Last.fm están en el llavero. La copia de su biblioteca, sus listas, el historial y las descargas permanecen en este dispositivo."
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidentialité"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacidad"
+          }
+        }
+      }
+    },
+    "Radio": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio"
+          }
+        }
+      }
+    },
+    "Requests to plex.tv and your Plex server, your plays to Last.fm when scrobbling is on, and song titles to the model if you set one.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les demandes à plex.tv et à votre serveur Plex, vos écoutes vers Last.fm si l’envoi est activé, et des titres vers le modèle si vous en avez indiqué un."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzoeken aan plex.tv en uw Plex-server, uw afgespeelde nummers naar Last.fm als scrobbelen aan staat, en titels naar het model als u er een hebt ingesteld."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anfragen an plex.tv und Ihren Plex-Server, Ihre Wiedergaben an Last.fm, wenn Scrobbeln aktiv ist, und Titel an das Modell, falls eines eingetragen ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las peticiones a plex.tv y a su servidor Plex, sus escuchas a Last.fm si el registro está activado y títulos al modelo si ha indicado uno."
+          }
+        }
+      }
+    },
+    "Search Help": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher dans l’aide"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek in help"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe durchsuchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en la ayuda"
+          }
+        }
+      }
+    },
+    "Settings, About, Export Log. It holds no song, account or server name, no address and no token.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages, À propos, Exporter le journal. Il ne contient ni titre, ni nom de compte ou de serveur, ni adresse, ni jeton."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instellingen, Over, Logboek exporteren. Het bevat geen nummer-, account- of servernaam, geen adres en geen token."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen, Über, Protokoll exportieren. Es enthält weder Titel noch Namen, Adressen oder Token."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes, Acerca de, Exportar registro. No contiene canciones, nombres de cuenta o servidor, direcciones ni tokens."
+          }
+        }
+      }
+    },
+    "Settings, About: contact address and link to the code. Attach the log.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages, À propos : adresse de contact et lien vers le code. Joignez le journal."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instellingen, Over: contactadres en link naar de code. Voeg het logboek toe."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen, Über: Kontaktadresse und Link zum Code. Fügen Sie das Protokoll bei."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes, Acerca de: dirección de contacto y enlace al código. Adjunte el registro."
+          }
+        }
+      }
+    },
+    "The library stays browsable from its copy. Touch Try again under Settings. Spectra tries the addresses plex.tv lists for your server: home, remote, then relay.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bibliothèque reste consultable grâce à sa copie. Touchez Réessayer dans les Réglages. Spectra essaie les adresses que plex.tv donne pour votre serveur : maison, dehors, puis relais."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De bibliotheek blijft via de kopie te bekijken. Tik in Instellingen op Probeer opnieuw. Spectra probeert de adressen die plex.tv voor uw server geeft: thuis, extern en dan relay."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Mediathek bleibt dank der Kopie durchsuchbar. Tippen Sie in den Einstellungen auf „Erneut versuchen“. Spectra probiert die Adressen, die plex.tv für Ihren Server nennt: zu Hause, extern, dann Relay."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La biblioteca sigue disponible gracias a su copia. Toque Reintentar en Ajustes. Spectra prueba las direcciones que plex.tv da para su servidor: casa, exterior y relé."
+          }
+        }
+      }
+    },
+    "The log holds events, error codes and numbers: no song, account or server name, no address, no token.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le journal contient des événements, des codes d’erreur et des nombres : ni titre, ni nom de compte ou de serveur, ni adresse, ni jeton."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het logboek bevat gebeurtenissen, foutcodes en aantallen: geen nummer-, account- of servernaam, geen adres, geen token."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Protokoll enthält Ereignisse, Fehlercodes und Zahlen: keine Titel, Account- oder Servernamen, keine Adresse, kein Token."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El registro contiene eventos, códigos de error y números: ni canciones, ni nombres de cuenta o servidor, ni direcciones, ni tokens."
+          }
+        }
+      }
+    },
+    "The magnifying glass tab searches the copy on this device: it answers at once, even offline.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’onglet loupe cherche dans la copie sur cet appareil : la réponse est immédiate, même hors ligne."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het tabblad met het vergrootglas zoekt in de kopie op dit apparaat: meteen antwoord, ook offline."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Lupen-Tab durchsucht die Kopie auf diesem Gerät: sofortige Antwort, auch offline."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pestaña de la lupa busca en la copia de este dispositivo: responde al instante, incluso sin conexión."
+          }
+        }
+      }
+    },
+    "The server does not answer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur ne répond pas"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De server antwoordt niet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server antwortet nicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no responde"
+          }
+        }
+      }
+    },
+    "Theme light, dark or like the system, and the accent colour.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thème clair, sombre ou comme le système, et couleur d’accent."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licht, donker of zoals het systeem, en de accentkleur."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hell, dunkel oder wie das System, und die Akzentfarbe."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema claro, oscuro o como el sistema, y color de acento."
+          }
+        }
+      }
+    },
+    "Under Listening: scrobbling, the length of radios and an optional model to pick them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous Écoute : envoi des écoutes, longueur des radios et modèle facultatif pour les choisir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onder Luisteren: scrobbelen, de lengte van radio's en een optioneel model om ze te kiezen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter Hören: Scrobbeln, Länge der Radios und ein optionales Modell zur Auswahl."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Escucha: registro de escuchas, duración de las radios y un modelo opcional para elegirlas."
+          }
+        }
+      }
+    },
+    "Version %@ (%@)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ (%@)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versie %@ (%@)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ (%@)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %@ (%@)"
+          }
+        }
+      }
+    },
+    "View the Code on GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir le code sur GitHub"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekijk de code op GitHub"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code auf GitHub ansehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver el código en GitHub"
+          }
+        }
+      }
+    },
+    "What goes out": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui sort"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat naar buiten gaat"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was das Gerät verlässt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que sale"
+          }
+        }
+      }
+    },
+    "Write to %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrire à %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrijf naar %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An %@ schreiben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribir a %@"
+          }
+        }
+      }
+    },
+    "Write to us": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nous écrire"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrijf ons"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uns schreiben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escríbanos"
+          }
+        }
+      }
+    },
+    "Your music, on this device": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre musique, sur cet appareil"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uw muziek, op dit apparaat"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Musik auf diesem Gerät"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su música, en este dispositivo"
           }
         }
       }

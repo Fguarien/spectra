@@ -47,7 +47,7 @@ final class SpectraUITests: XCTestCase {
     private func any(_ identifier: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
     }
-    private func tab(_ en: String, _ fr: String) { wait(app.tabBars.buttons[t(en, fr)].firstMatch).tap() }
+    private func tab(_ en: String, _ fr: String) { app.openTab(t(en, fr)) }
     private func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
 
     private var elapsed: Int {
@@ -70,7 +70,7 @@ final class SpectraUITests: XCTestCase {
         wait(app.buttons["signIn"])
         shot("01-login")
         app.buttons["signIn"].tap()
-        wait(app.tabBars.buttons[t("Library", "Bibliothèque")], 40)
+        wait(app.buttons[t("Library", "Bibliothèque")].firstMatch, 40)
         wait(any("album.Glass Rooms"), 30)
     }
 
@@ -189,7 +189,8 @@ final class SpectraUITests: XCTestCase {
         shot("20-help")
         back()
 
-        app.tabBars.buttons.element(boundBy: app.tabBars.buttons.count - 1).tap()
+        if app.tabBars.buttons.count > 0 { app.tabBars.buttons.element(boundBy: app.tabBars.buttons.count - 1).tap() }
+        else { app.openTab(t("Search", "Recherche")) }
         let search = wait(app.searchFields.firstMatch)
         search.tap()
         search.typeText("harbour")

@@ -69,6 +69,7 @@ final class Launcher {
         guard !started else { return }
         started = true
         model.bootstrap()
+        watch(model)
         // Cover on the lock screen and in Control Centre.
         cancellables.append(AudioPlayer.shared.$currentIndex.combineLatest(AudioPlayer.shared.$queue)
             .map { index, queue in index.flatMap { queue.indices.contains($0) ? queue[$0] : nil } }
@@ -89,10 +90,26 @@ final class Launcher {
                 guard let self else { return }
                 let before = self.path
                 self.path = now
-                if let before, before != now, now != "offline" { model?.reconnect() }
+                if let before, before != now, now != "offline" { Journal.add("network changed: \(now)"); model?.reconnect() }
             }
         }
         monitor.start(queue: .global(qos: .utility))
+    }
+
+    /// What goes into the log: states and codes, never a server, account or song name.
+    private func watch(_ model: AppModel) {
+        Journal.add("launch \(AboutView.version) (\(AboutView.build))")
+        cancellables.append(model.$phase.map { phase in
+            switch phase {
+            case .signedOut: "signed out"
+            case .linking: "sign-in started"
+            case .loading: "connecting"
+            case .ready: "connected"
+            case .error: "connection failed"
+            }
+        }.removeDuplicates().sink { Journal.add($0) })
+        cancellables.append(AudioPlayer.shared.$lastError.map { $0 != nil }.removeDuplicates()
+            .sink { if $0 { Journal.add("playback error") } })
     }
 }
 

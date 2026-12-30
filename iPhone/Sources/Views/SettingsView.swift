@@ -37,6 +37,7 @@ struct SettingsView: View {
                         Text(LocalizedStringKey(a.label)).tag(a)
                     }
                 }
+                LanguageRow()
             }
             Section {
                 Toggle("Require Face ID at launch", isOn: $lock)
@@ -46,18 +47,12 @@ struct SettingsView: View {
                 NavigationLink("Last.fm") { LastFMSettings() }
                 NavigationLink("Radio ♥") { RadioSettings() }
             }
-            Section {
-                NavigationLink("Help") { HelpView() }
-                LabeledContent("Version",
-                               value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
-            } footer: {
-                Text("Original code, MIT licence.")
-            }
+            AboutSection()
         }
         .navigationTitle("Settings")
-        .confirmationDialog("Sign out of this account?", isPresented: Binding(
+        .alert("Sign out of this account?", isPresented: Binding(
             get: { removing != nil }, set: { if !$0 { removing = nil } }),
-            titleVisibility: .visible, presenting: removing) { account in
+            presenting: removing) { account in
             Button("Sign out", role: .destructive) {
                 AudioPlayer.shared.clearQueue()
                 model.removeAccount(account.id)
@@ -107,7 +102,7 @@ struct LastFMSettings: View {
             if let status = lastfm.status { Text(status).font(.footnote) }
         }
         .navigationTitle("Last.fm")
-        .confirmationDialog("Disconnect Last.fm?", isPresented: $removing, titleVisibility: .visible) {
+        .alert("Disconnect Last.fm?", isPresented: $removing) {
             Button("Disconnect", role: .destructive) { lastfm.disconnect() }
             Button("Remove the API key", role: .destructive) { lastfm.removeAPIKey() }
         }
@@ -144,25 +139,8 @@ struct RadioSettings: View {
             .autocorrectionDisabled()
         }
         .navigationTitle("Radio ♥")
-        .confirmationDialog("Remove the key?", isPresented: $removing, titleVisibility: .visible) {
+        .alert("Remove the key?", isPresented: $removing) {
             Button("Remove the key", role: .destructive) { radio.setKey("") }
         }
-    }
-}
-
-struct HelpView: View {
-    var body: some View {
-        List {
-            topic("Library", "The library is copied to this device and updated in the background: it stays browsable without a connection. Pull down to update it now.")
-            topic("Playing", "Tap a song to play it. Swipe right to play it next. The bar above the tabs opens the full player; its list button shows what comes next, which you can reorder or trim.")
-            topic("Offline", "Download albums, playlists or single songs. Transfers go on when the app is in the background. Songs in a format iPhone cannot read are downloaded as MP3.")
-            topic("Favourites and Radio ♥", "A favourite song builds a radio from similar tracks when a Last.fm API key is set.")
-            topic("Not on iPhone", "Local folders and YouTube Music exist only in the Mac app.")
-        }
-        .navigationTitle("Help")
-    }
-
-    private func topic(_ title: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {
-        Section(title) { Text(text) }
     }
 }

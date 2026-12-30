@@ -15,6 +15,24 @@
             "state": "translated",
             "value": "Déverrouiller Spectra et son compte Plex."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra en uw Plex-account ontgrendelen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra und Ihren Plex-Account entsperren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear Spectra y su cuenta de Plex."
+          }
         }
       }
     },
@@ -30,6 +48,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spectra se connecte à votre serveur Plex sur votre réseau local."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra maakt verbinding met uw Plex-server op uw lokale netwerk."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra verbindet sich mit Ihrem Plex-Server in Ihrem lokalen Netzwerk."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectra se conecta a su servidor Plex en su red local."
           }
         }
       }
