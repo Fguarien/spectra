@@ -36,10 +36,10 @@ struct RadioBuilderParsingTests {
 
     @Test func modelAddressNeedsHTTPSExceptOnThisMachine() {
         for ok in ["https://llm.example.com/v1", "https://10.0.0.4/v1", "http://localhost:4000/v1", "http://127.0.0.1:11434/v1"] {
-            #expect(RadioBuilder.isEncrypted(URL(string: ok)!), "\(ok)")
+            #expect(URL(string: ok)!.isEncryptedOrLocal, "\(ok)")
         }
         for bad in ["http://10.0.0.4/v1", "http://nas.local/v1", "http://100.64.0.5/v1", "http://localhost.example.com/v1", "ftp://localhost"] {
-            #expect(!RadioBuilder.isEncrypted(URL(string: bad)!), "\(bad)")
+            #expect(!URL(string: bad)!.isEncryptedOrLocal, "\(bad)")
         }
     }
 }

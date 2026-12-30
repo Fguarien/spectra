@@ -309,3 +309,5 @@
 "Large" = "Groot";
 "À autoriser dans Réglages Système, Général, Ouverture." = "Sta dit toe in Systeeminstellingen, Algemeen, Inloggen.";
 "Address refused: https is required, at home too." = "Adres geweigerd: https is vereist, ook thuis.";
+"This Plex server offers no https address. In Plex, set Network › Secure connections to Preferred or Required." = "Deze Plex-server biedt geen https-adres. Zet in Plex Netwerk › Beveiligde verbindingen op Voorkeur of Vereist.";
+" — model skipped, its address is not https" = " — model overgeslagen, het adres is geen https";

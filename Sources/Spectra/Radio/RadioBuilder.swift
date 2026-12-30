@@ -109,7 +109,8 @@ final class RadioBuilder: ObservableObject {
         guard let id = AppDatabase.shared.playlistID(named: name, kind: "radio") else { return }
         let added = AppDatabase.shared.append(Array(tracks), toPlaylist: id)
         model.reloadLocalPlaylists()
-        show(String(localized: "“\(name)”: \(added) track(s)") + (tracks.count < target ? String(localized: " — only \(tracks.count) of \(target) found") : ""))
+        show(String(localized: "“\(name)”: \(added) track(s)") + (tracks.count < target ? String(localized: " — only \(tracks.count) of \(target) found") : "")
+             + (endpointIsPlain ? String(localized: " — model skipped, its address is not https") : ""))
     }
 
     private func show(_ s: String, sticky: Bool = false) {
@@ -127,7 +128,7 @@ final class RadioBuilder: ObservableObject {
     private func llmPicks(seed: String, candidates: [LastFM.Similar], count maxPicks: Int) async -> [Int]? {
         guard let endpoint = URL(string: llmEndpoint.trimmingCharacters(in: .whitespaces)),
               !llmModel.isEmpty, let key = Keychain.get(account: keyAccount) else { return nil }
-        guard Self.isEncrypted(endpoint) else { Journal.add("radio model: refused, the address is not https"); return nil }
+        guard endpoint.isEncryptedOrLocal else { Journal.add("radio model: refused, the address is not https"); return nil }
         let list = candidates.enumerated().map { "\($0.offset). \($0.element.artist) — \($0.element.title)" }
             .joined(separator: "\n")
         let likes = AppDatabase.shared.recentLikes(limit: 10).joined(separator: "\n")
@@ -162,16 +163,10 @@ final class RadioBuilder: ObservableObject {
         return Self.parsePicks(content, count: candidates.count)
     }
 
-    /// https everywhere, at home too; only a model on this very machine may answer over http.
-    nonisolated static func isEncrypted(_ url: URL) -> Bool {
-        let scheme = url.scheme?.lowercased()
-        return scheme == "https" || scheme == "http" && ["localhost", "127.0.0.1", "::1", "[::1]"].contains(url.host?.lowercased() ?? "")
-    }
-
     /// The typed address asks for http to another machine: say so under the field.
     var endpointIsPlain: Bool {
         let typed = llmEndpoint.trimmingCharacters(in: .whitespaces)
-        return typed.lowercased().hasPrefix("http://") && URL(string: typed).map(Self.isEncrypted) != true
+        return typed.lowercased().hasPrefix("http://") && URL(string: typed)?.isEncryptedOrLocal != true
     }
 
     /// Tolerant parse: the JSON object may be wrapped in prose or a code fence.

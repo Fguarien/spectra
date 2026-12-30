@@ -6300,6 +6300,62 @@
           }
         }
       }
+    },
+    "This Plex server offers no https address. In Plex, set Network › Secure connections to Preferred or Required.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce serveur Plex n’a pas d’adresse https. Dans Plex, mettez Réseau › Connexions sécurisées sur Préférées ou Requises."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze Plex-server biedt geen https-adres. Zet in Plex Netwerk › Beveiligde verbindingen op Voorkeur of Vereist."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Plex-Server bietet keine https-Adresse. Stellen Sie in Plex Netzwerk › Sichere Verbindungen auf Bevorzugt oder Erforderlich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este servidor Plex no ofrece ninguna dirección https. En Plex, ponga Red › Conexiones seguras en Preferidas o Requeridas."
+          }
+        }
+      }
+    },
+    " — model skipped, its address is not https": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " — modèle ignoré, son adresse n’est pas en https"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " — model overgeslagen, het adres is geen https"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " — Modell übersprungen, die Adresse ist nicht https"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " — modelo omitido, su dirección no es https"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

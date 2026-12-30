@@ -36,11 +36,11 @@ final class PlexClient {
             use(server, token: token, url: url)
             return
         }
-        throw PlexError.noServer
+        throw Self.failure(resources)
         #else
         guard let server = Self.servers(resources).first,
               let chosen = Self.ordered(server.connections).first,
-              let url = URL(string: chosen.uri) else { throw PlexError.noServer }
+              let url = URL(string: chosen.uri) else { throw Self.failure(resources) }
         use(server, token: server.accessToken ?? accountToken, url: url)
         #endif
     }
@@ -61,7 +61,15 @@ final class PlexClient {
     static func ordered(_ connections: [PlexConnection]) -> [PlexConnection] {
         func rank(_ c: PlexConnection) -> Int { c.relay ? 2 : (c.local ? 0 : 1) }
         // Encrypted addresses only, on the home network too (house rule § 13).
-        return connections.filter { $0.uri.lowercased().hasPrefix("https://") }.sorted { rank($0) < rank($1) }
+        return connections.filter { URL(string: $0.uri)?.isEncryptedOrLocal == true }.sorted { rank($0) < rank($1) }
+    }
+
+    /// Servers exist but announce http only: say that, not "no server".
+    static func failure(_ resources: [PlexResource]) -> PlexError {
+        let all = servers(resources).flatMap(\.connections)
+        guard !all.isEmpty, ordered(all).isEmpty else { return .noServer }
+        Journal.add("plex: refused, the server announces no https address")
+        return .unencrypted
     }
 
     #if os(iOS)
@@ -296,4 +304,24 @@ final class PlexClient {
     }
 }
 
-enum PlexError: Error { case noServer, notReady, http(Int) }
+enum PlexError: LocalizedError {
+    case noServer, notReady, http(Int), unencrypted
+
+    var errorDescription: String? {
+        switch self {
+        case .unencrypted: String(localized: "This Plex server offers no https address. In Plex, set Network › Secure connections to Preferred or Required.")
+        case .noServer, .notReady, .http: nil
+        }
+    }
+}
+
+extension URL {
+    /// House rule § 13: https everywhere, at home too; only this very machine may answer over http.
+    var isEncryptedOrLocal: Bool {
+        switch scheme?.lowercased() {
+        case "https": true
+        case "http": ["localhost", "127.0.0.1", "::1", "[::1]"].contains(host?.lowercased() ?? "")
+        default: false
+        }
+    }
+}

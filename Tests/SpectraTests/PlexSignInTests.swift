@@ -29,5 +29,6 @@ struct PlexSignInTests {
         let order = PlexClient.ordered([link("relay", local: false, relay: true), link("remote", local: false, relay: false),
                                         link("http://10.0.0.4", local: true, relay: false), link("home", local: true, relay: false)])
         #expect(order.map(\.address) == ["home", "remote", "relay"], "an unencrypted address is never tried, even at home")
+        #expect(PlexClient.ordered([link("http://127.0.0.1:32400", local: true, relay: false)]).count == 1, "this very machine stays allowed")
     }
 }
